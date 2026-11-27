@@ -30,7 +30,17 @@ var timestamp : float
 var nextBeat : float
 var nextTimestamp : float
 
-var CHART : Array = [0,3,6,9,12,15,18,21]
+var CHART : Array = [
+	{"Beat" : 0, "Side" : "right"},
+	{"Beat" : 3, "Side" : "left"},
+	{"Beat" : 6, "Side" : "right"},
+	{"Beat" : 9, "Side" : "left"},
+	{"Beat" : 12, "Side" : "right"},
+	{"Beat" : 15, "Side" : "left"},
+	{"Beat" : 18, "Side" : "right"},
+	{"Beat" : 21, "Side" : "left"},
+	{"Beat" : 24, "Side" : "right"},
+]
 
 func _ready() -> void:
 	song = load("uid://dr51ygyo3qs1c")
@@ -43,6 +53,7 @@ func _ready() -> void:
 	# TODO: The ones below should be set from settings in the future!!
 	SoundEffectPlayer.stream = hitSound
 	playerOffset = 0.3
+	DriverLatency = AudioServer.get_output_latency()
 	
 	await get_tree().create_timer(3).timeout
 	for i in beatsPerBar:
@@ -52,12 +63,13 @@ func _ready() -> void:
 	Conductor.play()
 
 # TODO: Offset and related things on the timestamp
+var DriverLatency : float
 func _process(_delta: float) -> void:
-	timestamp = Conductor.get_playback_position() - playerOffset # I LOVE MY BLUETOOTH HEADPHONES WITH 0.3s OF DELAY
+	timestamp = Conductor.get_playback_position() - AudioServer.get_time_to_next_mix() - DriverLatency - playerOffset
 	beat = timestamp * (bpm / 60)
 	
 	if not CHART.is_empty():
-		nextBeat = CHART[0]
+		nextBeat = CHART[0]["Beat"]
 		nextTimestamp = (nextBeat / bpm) * 60
 	else:
 		nextBeat = -1
@@ -69,15 +81,24 @@ func _process(_delta: float) -> void:
 
 # TODO: Second inputs | Accuracy visual
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("hit"):
+	var judge : Callable = func(side : String) -> void:
 		for judgement in timingWindows:
 			if abs(nextTimestamp - timestamp) <= timingWindows[judgement]["Timing"]:
-				checkJudgement(judgement)
-				removeNoteAtZero()
+				if (not CHART.is_empty()) and (side == CHART[0]["Side"] or side == "any"):
+					checkJudgement(judgement)
+					removeNoteAtZero()
+				else:
+					checkJudgement("Misstep...")
+					removeNoteAtZero()
 				# print(str(timestamp) + " : " + str(nextTimestamp))
 				return
 		# If none of the judgements land
 		checkJudgement("Misstep...")
+	
+	if event.is_action_pressed("left_hit"):
+		judge.call("left")
+	elif event.is_action_pressed("right_hit"):
+		judge.call("right")
 
 var judgementPos : Vector2
 var tween : Tween
