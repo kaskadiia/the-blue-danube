@@ -7,10 +7,12 @@ extends Node2D
 @onready var Judgement : Label = $GUI/Judgement
 
 # Song Information
-@export var song : Resource 
-@export var bpm : float
-@export var beatsPerBar : float
-@export var timingWindows : Dictionary = { # defaults
+@export var chartPath : String = "res://src/charts/Starstruck Waltz.json"
+var song : Resource 
+var bpm : float
+var beatsPerBar : float
+var songOffset : float
+var timingWindows : Dictionary = { # defaults
 	"Beautiful!!" : {"Timing" : 0.025, "Score" : 300},
 	"Perfect!" : {"Timing" : 0.05, "Score" : 150},
 	"Great!" : {"Timing" : 0.1, "Score" : 100},
@@ -29,30 +31,17 @@ var beat : float
 var timestamp : float
 var nextBeat : float
 var nextTimestamp : float
-
-var CHART : Array = [
-	{"Beat" : 0, "Side" : "right"},
-	{"Beat" : 3, "Side" : "left"},
-	{"Beat" : 6, "Side" : "right"},
-	{"Beat" : 9, "Side" : "left"},
-	{"Beat" : 12, "Side" : "right"},
-	{"Beat" : 15, "Side" : "left"},
-	{"Beat" : 18, "Side" : "right"},
-	{"Beat" : 21, "Side" : "left"},
-	{"Beat" : 24, "Side" : "right"},
-]
+var CHART : Array
 
 func _ready() -> void:
-	song = load("uid://dr51ygyo3qs1c")
-	hitSound = load("uid://bhvhrk063r1h7")
-	judgementPos = Judgement.position
+	_loadJSON(chartPath)
 	
+	# TODO: Some of ones below should be set from settings in the future!!
 	Conductor.stream = song
-	bpm = 128.0
-	beatsPerBar = 3.0
-	# TODO: The ones below should be set from settings in the future!!
+	hitSound = load("uid://bhvhrk063r1h7")
 	SoundEffectPlayer.stream = hitSound
 	playerOffset = 0.3
+	judgementPos = Judgement.position
 	DriverLatency = AudioServer.get_output_latency()
 	
 	await get_tree().create_timer(3).timeout
@@ -65,7 +54,7 @@ func _ready() -> void:
 # TODO: Offset and related things on the timestamp
 var DriverLatency : float
 func _process(_delta: float) -> void:
-	timestamp = Conductor.get_playback_position() - AudioServer.get_time_to_next_mix() - DriverLatency - playerOffset
+	timestamp = Conductor.get_playback_position() - AudioServer.get_time_to_next_mix() - DriverLatency - songOffset - playerOffset
 	beat = timestamp * (bpm / 60)
 	
 	if not CHART.is_empty():
@@ -133,3 +122,15 @@ func checkJudgement(judgement : String) -> void:
 func removeNoteAtZero() -> void:
 	if not CHART.is_empty():
 		CHART.remove_at(0)
+
+func _loadJSON(path : String) -> void:
+	if not FileAccess.file_exists(path):
+		push_error("Chart does not exist!")
+		return
+	var jsonData = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if jsonData:
+		song = load(jsonData["uid"])
+		bpm = jsonData["bpm"]
+		beatsPerBar = jsonData["beatsPerBar"]
+		songOffset = jsonData["songOffset"]
+		CHART = jsonData["notes"]
