@@ -4,6 +4,7 @@ extends Node2D
 @onready var SoundEffectPlayer : AudioStreamPlayer = $SoundEffectPlayer
 @onready var Combo : Label = $GUI/Combo
 @onready var Score : Label = $GUI/Score
+@onready var Judgement : Label = $GUI/Judgement
 
 # Song Information
 @export var song : Resource 
@@ -34,6 +35,7 @@ var CHART : Array = [0,3,6,9,12,15,18,21]
 func _ready() -> void:
 	song = load("uid://dr51ygyo3qs1c")
 	hitSound = load("uid://bhvhrk063r1h7")
+	judgementPos = Judgement.position
 	
 	Conductor.stream = song
 	bpm = 128.0
@@ -76,9 +78,28 @@ func _input(event: InputEvent) -> void:
 				return
 		# If none of the judgements land
 		checkJudgement("Misstep...")
-		
+
+var judgementPos : Vector2
+var tween : Tween
 func checkJudgement(judgement : String) -> void:
-	print(judgement)
+	# Judgement text
+	Judgement.text = judgement
+	Judgement.position = judgementPos
+	Judgement.modulate.a = 1.0
+	
+	if tween:
+		tween.kill()
+	tween = create_tween()
+	tween.tween_property(Judgement, "position", Vector2(Judgement.position.x, Judgement.position.y - 10), 0.5)\
+		.set_trans(Tween.TRANS_CUBIC)\
+		.set_ease(Tween.EASE_OUT)
+	tween.finished.connect(func():
+		tween.stop()
+		tween.tween_property(Judgement, "modulate:a", 0.0, 1)
+		tween.play()
+	)
+	
+	# Score and combo text
 	if ["Okay...","Misstep..."].find(judgement) == -1:
 		combo += 1
 		score += roundi(timingWindows[judgement]["Score"] * (1 + clamp((0.01 * (combo - 1)), 0, 1)))
