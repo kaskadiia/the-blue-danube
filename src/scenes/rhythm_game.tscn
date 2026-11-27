@@ -2,9 +2,28 @@
 
 [ext_resource type="Script" uid="uid://dr4uoqdpv6sff" path="res://src/scripts/rhythm_manager.gd" id="1_a1b2q"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_bai2n"]
+font_size = 64
+
 [node name="RhythmGame" type="Node2D" unique_id=232892583]
 script = ExtResource("1_a1b2q")
 
 [node name="Conductor" type="AudioStreamPlayer" parent="." unique_id=784305130]
 
 [node name="SoundEffectPlayer" type="AudioStreamPlayer" parent="." unique_id=1096799957]
+
+[node name="GUI" type="Control" parent="." unique_id=1425916953]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="Combo" type="Label" parent="GUI" unique_id=2146481195]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 322.0
+offset_bottom = 120.0
+text = "Combo: 0"
+label_settings = SubResource("LabelSettings_bai2n")
+vertical_alignment = 1

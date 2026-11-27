@@ -2,26 +2,32 @@ extends Node2D
 
 @onready var Conductor : AudioStreamPlayer = $Conductor
 @onready var SoundEffectPlayer : AudioStreamPlayer = $SoundEffectPlayer
+@onready var Combo : Label = $GUI/Combo
 
+# Song Information
 @export var song : Resource 
 @export var bpm : float
 @export var beatsPerBar : float
+@export var timingWindows : Dictionary = { # defaults
+	"Beautiful!!" : 0.025,
+	"Perfect!" : 0.05,
+	"Great!" : 0.1,
+	"Okay..." : 0.15,
+}
 
+# Settings
 @export var hitSound : Resource
 @export var playerOffset : float
-@export var timingWindows : Dictionary = { # defaults
-	"Beautiful" : 0.025,
-	"Perfect" : 0.05,
-	"Great" : 0.1,
-	"Okay" : 0.15,
-}
+
+# Game Information
+@export var combo : int = 0
 
 var beat : float
 var timestamp : float
 var nextBeat : float
 var nextTimestamp : float
 
-var CHART : Array = [3,6,9,12,15,18,21]
+var CHART : Array = [0,3,6,9,12,15,18,21]
 
 func _ready() -> void:
 	song = load("uid://dr51ygyo3qs1c")
@@ -50,22 +56,33 @@ func _process(_delta: float) -> void:
 		nextBeat = CHART[0]
 		nextTimestamp = (nextBeat / bpm) * 60
 	else:
-		push_warning("This chart has no further notes!")
+		nextBeat = -1
+		nextTimestamp = Conductor.stream.get_length() + 1.0
 	
 	if timestamp >= nextTimestamp + 0.15:
 		removeNoteAtZero()
+		checkJudgement("Misstep...")
 
 # TODO: Second inputs | Accuracy visual
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("hit"):
 		for judgement in timingWindows:
 			if abs(nextTimestamp - timestamp) <= timingWindows[judgement]:
-				print(judgement)
+				checkJudgement(judgement)
 				removeNoteAtZero()
-				print(str(timestamp) + " : " + str(nextTimestamp))
+				# print(str(timestamp) + " : " + str(nextTimestamp))
 				return
 		# If none of the judgements land
-		print("Misstep")
+		checkJudgement("Misstep...")
+		
+func checkJudgement(judgement : String) -> void:
+	print(judgement)
+	if ["Okay...","Misstep..."].find(judgement) == -1:
+		combo += 1
+	elif judgement == "Misstep...":
+		combo = 0
+	
+	Combo.text = "Combo: " + str(combo)
 
 func removeNoteAtZero() -> void:
 	if not CHART.is_empty():
