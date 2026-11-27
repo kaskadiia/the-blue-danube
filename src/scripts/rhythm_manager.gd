@@ -3,16 +3,17 @@ extends Node2D
 @onready var Conductor : AudioStreamPlayer = $Conductor
 @onready var SoundEffectPlayer : AudioStreamPlayer = $SoundEffectPlayer
 @onready var Combo : Label = $GUI/Combo
+@onready var Score : Label = $GUI/Score
 
 # Song Information
 @export var song : Resource 
 @export var bpm : float
 @export var beatsPerBar : float
 @export var timingWindows : Dictionary = { # defaults
-	"Beautiful!!" : 0.025,
-	"Perfect!" : 0.05,
-	"Great!" : 0.1,
-	"Okay..." : 0.15,
+	"Beautiful!!" : {"Timing" : 0.025, "Score" : 300},
+	"Perfect!" : {"Timing" : 0.05, "Score" : 150},
+	"Great!" : {"Timing" : 0.1, "Score" : 100},
+	"Okay..." : {"Timing" : 0.15, "Score" : 50},
 }
 
 # Settings
@@ -21,6 +22,7 @@ extends Node2D
 
 # Game Information
 @export var combo : int = 0
+@export var score : int = 0
 
 var beat : float
 var timestamp : float
@@ -67,7 +69,7 @@ func _process(_delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("hit"):
 		for judgement in timingWindows:
-			if abs(nextTimestamp - timestamp) <= timingWindows[judgement]:
+			if abs(nextTimestamp - timestamp) <= timingWindows[judgement]["Timing"]:
 				checkJudgement(judgement)
 				removeNoteAtZero()
 				# print(str(timestamp) + " : " + str(nextTimestamp))
@@ -79,10 +81,12 @@ func checkJudgement(judgement : String) -> void:
 	print(judgement)
 	if ["Okay...","Misstep..."].find(judgement) == -1:
 		combo += 1
+		score += roundi(timingWindows[judgement]["Score"] * (1 + clamp((0.01 * (combo - 1)), 0, 1)))
 	elif judgement == "Misstep...":
 		combo = 0
 	
 	Combo.text = "Combo: " + str(combo)
+	Score.text = "Score: " + str(score)
 
 func removeNoteAtZero() -> void:
 	if not CHART.is_empty():
