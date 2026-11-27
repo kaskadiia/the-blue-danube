@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://bplt7nhtf4opx"]
 
-[ext_resource type="Script" uid="uid://dr4uoqdpv6sff" path="res://src/scripts/rhythm_game_manager.gd" id="1_a1b2q"]
+[ext_resource type="Script" uid="uid://dr4uoqdpv6sff" path="res://src/scripts/rhythm_manager.gd" id="1_a1b2q"]
 
 [node name="RhythmGame" type="Node2D" unique_id=232892583]
 script = ExtResource("1_a1b2q")
 
 [node name="Conductor" type="AudioStreamPlayer" parent="." unique_id=784305130]
+
+[node name="SoundEffectPlayer" type="AudioStreamPlayer" parent="." unique_id=1096799957]

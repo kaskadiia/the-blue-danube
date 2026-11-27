@@ -1,11 +1,15 @@
 extends Node2D
 
 @onready var Conductor : AudioStreamPlayer = $Conductor
+@onready var SoundEffectPlayer : AudioStreamPlayer = $SoundEffectPlayer
 
-@export var song : Resource = load("uid://dr51ygyo3qs1c")
-@export var bpm : float = 128.0
-@export var playerOffset : float = 0.31
-@export var timingWindows : Dictionary = {
+@export var song : Resource 
+@export var bpm : float
+@export var beatsPerBar : float
+
+@export var hitSound : Resource
+@export var playerOffset : float
+@export var timingWindows : Dictionary = { # defaults
 	"Beautiful" : 0.025,
 	"Perfect" : 0.05,
 	"Great" : 0.1,
@@ -20,11 +24,25 @@ var nextTimestamp : float
 var CHART : Array = [3,6,9,12,15,18,21]
 
 func _ready() -> void:
+	song = load("uid://dr51ygyo3qs1c")
+	hitSound = load("uid://bhvhrk063r1h7")
+	
 	Conductor.stream = song
+	bpm = 128.0
+	beatsPerBar = 3.0
+	# TODO: The ones below should be set from settings in the future!!
+	SoundEffectPlayer.stream = hitSound
+	playerOffset = 0.3
+	
+	await get_tree().create_timer(3).timeout
+	for i in beatsPerBar:
+		SoundEffectPlayer.play()
+		await get_tree().create_timer(60/bpm).timeout
+	
 	Conductor.play()
 
 # TODO: Offset and related things on the timestamp
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	timestamp = Conductor.get_playback_position() - playerOffset # I LOVE MY BLUETOOTH HEADPHONES WITH 0.3s OF DELAY
 	beat = timestamp * (bpm / 60)
 	
