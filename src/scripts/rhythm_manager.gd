@@ -141,12 +141,12 @@ func _loadJSON(path : String) -> void:
 		CHART = jsonData["notes"]
 
 # The variable names here will be the end of me but no I won't fix it
-const notesRenderAtY : int = 650
+# TODO: Render TWO bars instead of one?!?? :shock: :woah: (more readability)
+const notesRenderAtY : int = 625
 var lastReadBeat : float
 var currentlyRenderedNotes : Array[Sprite2D] = []
 func renderNotes() -> void:
-	for i in currentlyRenderedNotes:
-		i.queue_free()
+	tweenNoteTransparency(currentlyRenderedNotes.duplicate(), 0.0, true)
 	currentlyRenderedNotes.clear()
 
 	var notesToRender : Array = []
@@ -171,22 +171,42 @@ func renderNotes() -> void:
 		var spacing = lengthOfScreen / (totalNotes + 1)
 		for i in totalNotes:
 			var visibleNote : Sprite2D = Sprite2D.new()
+			visibleNote.name = "Note"
 			visibleNote.texture = BlankNote
-			visibleNote.position = Vector2(spacing * (i + 1), notesRenderAtY)
+			visibleNote.position = Vector2(spacing * (i + 1), notesRenderAtY + 10)
 
 			if not notesToRender.is_empty():
 				if i * shortestNoteInterval == notesToRender[0]["Beat"] - lastReadBeat:
 					if notesToRender[0]["Side"] == "right":
-						visibleNote.modulate = Color(0.349, 0.349, 0.749, 1.0)
+						visibleNote.modulate = Color(0.481, 0.5, 0.872, 0.0)
 					elif notesToRender[0]["Side"] == "left":
-						visibleNote.modulate = Color(0.628, 0.26, 0.442, 1.0)
+						visibleNote.modulate = Color(0.821, 0.41, 0.605, 0.0)
 					notesToRender.remove_at(0)
 				else:
-					visibleNote.modulate = Color(0.057, 0.091, 0.132, 1.0)
+					visibleNote.modulate = Color(0.057, 0.091, 0.132, 0.0)
 			else:
-				visibleNote.modulate = Color(0.057, 0.091, 0.132, 1.0)
+				visibleNote.modulate = Color(0.057, 0.091, 0.132, 0.0)
 
 			add_child(visibleNote)
 			currentlyRenderedNotes.append(visibleNote)
+
+		tweenNoteTransparency(currentlyRenderedNotes.duplicate(), 1.0, false)
 	else:
 		push_warning("Chart is empty! No notes to render.")
+
+func tweenNoteTransparency(noteTable : Array[Sprite2D], alpha : float = 1.0, queueFree : bool = true) -> void:
+	var delay : float = 60 / (bpm * beatsPerBar)
+	for i in noteTable:
+		await get_tree().create_timer(delay/2).timeout
+		var noteTween : Tween = create_tween()
+		noteTween.tween_property(i, "modulate:a", alpha, delay)\
+			.set_trans(Tween.TRANS_CUBIC)\
+			.set_ease(Tween.EASE_IN_OUT)
+		noteTween.parallel().tween_property(i, "position", Vector2(i.position.x, i.position.y - 25), delay)\
+			.set_trans(Tween.TRANS_SINE)\
+			.set_ease(Tween.EASE_IN_OUT)
+		noteTween.finished.connect(func():
+			if not i.is_queued_for_deletion() and queueFree:
+				i.queue_free()
+				noteTween.kill()
+		)
