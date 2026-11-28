@@ -5,10 +5,11 @@ extends Node2D
 @onready var Combo : Label = $GUI/Combo
 @onready var Score : Label = $GUI/Score
 @onready var Judgement : Label = $GUI/Judgement
+@onready var BlankNote : Resource = preload("uid://c04fnw8nrmo5w")
 
 # Song Information
 @export var chartPath : String = "res://src/charts/Starstruck Waltz.json"
-var song : Resource 
+var song : Resource
 var bpm : float
 var beatsPerBar : float
 var songOffset : float
@@ -35,7 +36,7 @@ var CHART : Array
 
 func _ready() -> void:
 	_loadJSON(chartPath)
-	
+
 	# TODO: Some of ones below should be set from settings in the future!!
 	Conductor.stream = song
 	hitSound = load("uid://bhvhrk063r1h7")
@@ -43,32 +44,34 @@ func _ready() -> void:
 	playerOffset = 0.3
 	judgementPos = Judgement.position
 	DriverLatency = AudioServer.get_output_latency()
-	
+
 	await get_tree().create_timer(3).timeout
+	renderNotes()
 	for i in beatsPerBar:
 		SoundEffectPlayer.play()
 		await get_tree().create_timer(60/bpm).timeout
-	
+
 	Conductor.play()
 
-# TODO: Offset and related things on the timestamp
 var DriverLatency : float
 func _process(_delta: float) -> void:
 	timestamp = Conductor.get_playback_position() - AudioServer.get_time_to_next_mix() - DriverLatency - songOffset - playerOffset
 	beat = timestamp * (bpm / 60)
-	
+
 	if not CHART.is_empty():
 		nextBeat = CHART[0]["Beat"]
 		nextTimestamp = (nextBeat / bpm) * 60
+		if nextBeat >= lastReadBeat + beatsPerBar:
+			renderNotes()
 	else:
 		nextBeat = -1
 		nextTimestamp = Conductor.stream.get_length() + 1.0
-	
+
 	if timestamp >= nextTimestamp + 0.15:
 		removeNoteAtZero()
 		checkJudgement("Misstep...")
 
-# TODO: Second inputs | Accuracy visual
+
 func _input(event: InputEvent) -> void:
 	var judge : Callable = func(side : String) -> void:
 		for judgement in timingWindows:
@@ -83,7 +86,7 @@ func _input(event: InputEvent) -> void:
 				return
 		# If none of the judgements land
 		checkJudgement("Misstep...")
-	
+
 	if event.is_action_pressed("left_hit"):
 		judge.call("left")
 	elif event.is_action_pressed("right_hit"):
@@ -96,7 +99,7 @@ func checkJudgement(judgement : String) -> void:
 	Judgement.text = judgement
 	Judgement.position = judgementPos
 	Judgement.modulate.a = 1.0
-	
+
 	if tween:
 		tween.kill()
 	tween = create_tween()
@@ -108,16 +111,18 @@ func checkJudgement(judgement : String) -> void:
 		tween.tween_property(Judgement, "modulate:a", 0.0, 1)
 		tween.play()
 	)
-	
+
 	# Score and combo text
 	if ["Okay...","Misstep..."].find(judgement) == -1:
 		combo += 1
 		score += roundi(timingWindows[judgement]["Score"] * (1 + clamp((0.01 * (combo - 1)), 0, 1)))
 	elif judgement == "Misstep...":
 		combo = 0
-	
+
 	Combo.text = "Combo: " + str(combo)
 	Score.text = "Score: " + str(score)
+
+	# print(str(nextBeat) + " : " + str(lastReadBeat + beatsPerBar))
 
 func removeNoteAtZero() -> void:
 	if not CHART.is_empty():
@@ -134,3 +139,54 @@ func _loadJSON(path : String) -> void:
 		beatsPerBar = jsonData["beatsPerBar"]
 		songOffset = jsonData["songOffset"]
 		CHART = jsonData["notes"]
+
+# The variable names here will be the end of me but no I won't fix it
+const notesRenderAtY : int = 650
+var lastReadBeat : float
+var currentlyRenderedNotes : Array[Sprite2D] = []
+func renderNotes() -> void:
+	for i in currentlyRenderedNotes:
+		i.queue_free()
+	currentlyRenderedNotes.clear()
+
+	var notesToRender : Array = []
+	var shortestNoteInterval : float = beatsPerBar
+	if not CHART.is_empty():
+		lastReadBeat = CHART[0]["Beat"]
+
+		# Reading the bar
+		var prevNote : float
+		for note in CHART:
+			if prevNote:
+				if shortestNoteInterval > note["Beat"] - prevNote:
+					shortestNoteInterval = note["Beat"] - prevNote
+			prevNote = note["Beat"]
+			if note["Beat"] >= lastReadBeat + beatsPerBar:
+				break
+			notesToRender.append(note)
+
+		# Rendering notes
+		var totalNotes : float = beatsPerBar / shortestNoteInterval
+		var lengthOfScreen = get_viewport_rect().size.x
+		var spacing = lengthOfScreen / (totalNotes + 1)
+		for i in totalNotes:
+			var visibleNote : Sprite2D = Sprite2D.new()
+			visibleNote.texture = BlankNote
+			visibleNote.position = Vector2(spacing * (i + 1), notesRenderAtY)
+
+			if not notesToRender.is_empty():
+				if i * shortestNoteInterval == notesToRender[0]["Beat"] - lastReadBeat:
+					if notesToRender[0]["Side"] == "right":
+						visibleNote.modulate = Color(0.349, 0.349, 0.749, 1.0)
+					elif notesToRender[0]["Side"] == "left":
+						visibleNote.modulate = Color(0.628, 0.26, 0.442, 1.0)
+					notesToRender.remove_at(0)
+				else:
+					visibleNote.modulate = Color(0.057, 0.091, 0.132, 1.0)
+			else:
+				visibleNote.modulate = Color(0.057, 0.091, 0.132, 1.0)
+
+			add_child(visibleNote)
+			currentlyRenderedNotes.append(visibleNote)
+	else:
+		push_warning("Chart is empty! No notes to render.")

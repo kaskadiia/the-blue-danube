@@ -7,8 +7,11 @@
 	"songOffset" : 0,
 	"notes" : [
 		{"Beat" : 0, "Side" : "right"},
+		{"Beat" : 2, "Side" : "right"},
 		{"Beat" : 3, "Side" : "left"},
 		{"Beat" : 6, "Side" : "right"},
+		{"Beat" : 7.5, "Side" : "left"},
+		{"Beat" : 8, "Side" : "right"},
 		{"Beat" : 9, "Side" : "left"},
 		{"Beat" : 12, "Side" : "right"},
 		{"Beat" : 15, "Side" : "left"},
