@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bplt7nhtf4opx"]
 
 [ext_resource type="Script" uid="uid://dr4uoqdpv6sff" path="res://src/scripts/rhythm_manager.gd" id="1_a1b2q"]
+[ext_resource type="Texture2D" uid="uid://cevripbtgss3n" path="res://assets/images/note_board.png" id="2_6bkya"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_bai2n"]
 font_size = 40
@@ -54,3 +55,7 @@ grow_horizontal = 2
 label_settings = SubResource("LabelSettings_a1b2q")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="NoteBoard" type="Sprite2D" parent="." unique_id=558929607]
+position = Vector2(640, 648)
+texture = ExtResource("2_6bkya")

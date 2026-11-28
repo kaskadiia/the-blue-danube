@@ -5,7 +5,7 @@ extends Node2D
 @onready var Combo : Label = $GUI/Combo
 @onready var Score : Label = $GUI/Score
 @onready var Judgement : Label = $GUI/Judgement
-@onready var BlankNote : Resource = preload("uid://c04fnw8nrmo5w")
+@onready var BlankNote : Resource = preload("uid://t0wg7ompi67p")
 
 # Song Information
 @export var chartPath : String = "res://src/charts/Starstruck Waltz.json"
@@ -142,7 +142,7 @@ func _loadJSON(path : String) -> void:
 
 # The variable names here will be the end of me but no I won't fix it
 # TODO: Render TWO bars instead of one?!?? :shock: :woah: (more readability)
-const notesRenderAtY : int = 625
+const notesRenderAtY : int = 648
 var lastReadBeat : float
 var currentlyRenderedNotes : Array[Sprite2D] = []
 func renderNotes() -> void:
@@ -174,6 +174,7 @@ func renderNotes() -> void:
 			visibleNote.name = "Note"
 			visibleNote.texture = BlankNote
 			visibleNote.position = Vector2(spacing * (i + 1), notesRenderAtY + 10)
+			visibleNote.scale = Vector2(75,75) / visibleNote.get_rect().size
 
 			if not notesToRender.is_empty():
 				if i * shortestNoteInterval == notesToRender[0]["Beat"] - lastReadBeat:
@@ -202,7 +203,7 @@ func tweenNoteTransparency(noteTable : Array[Sprite2D], alpha : float = 1.0, que
 		noteTween.tween_property(i, "modulate:a", alpha, delay)\
 			.set_trans(Tween.TRANS_CUBIC)\
 			.set_ease(Tween.EASE_IN_OUT)
-		noteTween.parallel().tween_property(i, "position", Vector2(i.position.x, i.position.y - 25), delay)\
+		noteTween.parallel().tween_property(i, "position", Vector2(i.position.x, i.position.y - 10), delay)\
 			.set_trans(Tween.TRANS_SINE)\
 			.set_ease(Tween.EASE_IN_OUT)
 		noteTween.finished.connect(func():
