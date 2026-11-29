@@ -8,7 +8,7 @@ extends Node2D
 @onready var BlankNote : Resource = preload("uid://t0wg7ompi67p")
 
 # Song Information
-@export var chartPath : String = "res://src/charts/Starstruck Waltz.json"
+@export var chartPath : String = "res://src/charts/Slow Steps.json"
 var song : Resource
 var bpm : float
 var beatsPerBar : float
@@ -68,15 +68,17 @@ func _process(_delta: float) -> void:
 		nextTimestamp = Conductor.stream.get_length() + 1.0
 
 	if timestamp >= nextTimestamp + 0.15:
+		if CHART[0]["Side"] != "none":
+			checkJudgement("Misstep...")
 		removeNoteAtZero()
-		checkJudgement("Misstep...")
 
 
 func _input(event: InputEvent) -> void:
 	var judge : Callable = func(side : String) -> void:
+		#SoundEffectPlayer.play()
 		for judgement in timingWindows:
 			if abs(nextTimestamp - timestamp) <= timingWindows[judgement]["Timing"]:
-				if (not CHART.is_empty()) and (side == CHART[0]["Side"] or side == "any"):
+				if (not CHART.is_empty()) and (side == CHART[0]["Side"] or CHART[0]["Side"] == "any"):
 					checkJudgement(judgement)
 					removeNoteAtZero()
 				else:
@@ -140,8 +142,8 @@ func _loadJSON(path : String) -> void:
 		songOffset = jsonData["songOffset"]
 		CHART = jsonData["notes"]
 
-# The variable names here will be the end of me but no I won't fix it
 # TODO: Render TWO bars instead of one?!?? :shock: :woah: (more readability)
+# TODO: empty bars will not render!
 const notesRenderAtY : int = 648
 var lastReadBeat : float
 var currentlyRenderedNotes : Array[Sprite2D] = []
@@ -179,14 +181,17 @@ func renderNotes() -> void:
 			if not notesToRender.is_empty():
 				if i * shortestNoteInterval == notesToRender[0]["Beat"] - lastReadBeat:
 					if notesToRender[0]["Side"] == "right":
-						visibleNote.modulate = Color(0.481, 0.5, 0.872, 0.0)
+						visibleNote.modulate = Color(0.481, 0.5, 0.872)
 					elif notesToRender[0]["Side"] == "left":
-						visibleNote.modulate = Color(0.821, 0.41, 0.605, 0.0)
+						visibleNote.modulate = Color(0.821, 0.41, 0.605)
+					elif notesToRender[0]["Side"] == "none":
+						visibleNote.modulate = Color(0.057, 0.091, 0.132)
 					notesToRender.remove_at(0)
 				else:
-					visibleNote.modulate = Color(0.057, 0.091, 0.132, 0.0)
+					visibleNote.modulate = Color(0.057, 0.091, 0.132)
 			else:
-				visibleNote.modulate = Color(0.057, 0.091, 0.132, 0.0)
+				visibleNote.modulate = Color(0.057, 0.091, 0.132)
+			visibleNote.modulate.a = 0.0
 
 			add_child(visibleNote)
 			currentlyRenderedNotes.append(visibleNote)
