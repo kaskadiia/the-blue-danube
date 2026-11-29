@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://k3dfquqpdiyf"
-path="res://.godot/imported/stage.png-c68ff1eeb0d9e15cf50582aaa4f253ea.ctex"
+uid="uid://cevripbtgss3n"
+path="res://.godot/imported/note_board.png-2fae2a961556ad911e003456f75cfe5e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/stage.png"
-dest_files=["res://.godot/imported/stage.png-c68ff1eeb0d9e15cf50582aaa4f253ea.ctex"]
+source_file="res://assets/images/rhythm-elements/note_board.png"
+dest_files=["res://.godot/imported/note_board.png-2fae2a961556ad911e003456f75cfe5e.ctex"]
 
 [params]
 

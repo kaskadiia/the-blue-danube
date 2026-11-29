@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://t0wg7ompi67p"
-path="res://.godot/imported/quarter_note.png-f84e5fddc32d38a9bbd4ab22057fe0c2.ctex"
+path="res://.godot/imported/quarter_note.png-ee4e22aa1e415ce847d7bd4e9051941f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/quarter_note.png"
-dest_files=["res://.godot/imported/quarter_note.png-f84e5fddc32d38a9bbd4ab22057fe0c2.ctex"]
+source_file="res://assets/images/notes/quarter_note.png"
+dest_files=["res://.godot/imported/quarter_note.png-ee4e22aa1e415ce847d7bd4e9051941f.ctex"]
 
 [params]
 

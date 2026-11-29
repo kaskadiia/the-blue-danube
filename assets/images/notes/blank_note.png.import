@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://5glbltq12xg"
-path="res://.godot/imported/stage_bg_standard.png-41b23abad7833f901d5a2a6ba034d940.ctex"
+uid="uid://c04fnw8nrmo5w"
+path="res://.godot/imported/blank_note.png-00e828404c7f501e2697c350e09dc427.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/stage_bg_standard.png"
-dest_files=["res://.godot/imported/stage_bg_standard.png-41b23abad7833f901d5a2a6ba034d940.ctex"]
+source_file="res://assets/images/notes/blank_note.png"
+dest_files=["res://.godot/imported/blank_note.png-00e828404c7f501e2697c350e09dc427.ctex"]
 
 [params]
 

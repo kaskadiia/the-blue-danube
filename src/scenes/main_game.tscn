@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://tqhr486cqjpr"]
+
+[ext_resource type="Script" uid="uid://w5er67h2nug6" path="res://src/scenes/main_game.gd" id="1_lt075"]
+[ext_resource type="Texture2D" uid="uid://b347tqvg7nt48" path="res://assets/images/rhythm-elements/half_curtains.png" id="1_wwqub"]
+
+[sub_resource type="Animation" id="Animation_lt075"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Left:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [-320.0]
+}
+
+[sub_resource type="Animation" id="Animation_wwqub"]
+resource_name = "curtains-close"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Left:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(0.5, 0.5),
+"update": 0,
+"values": [-320.0, 320.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Right:position:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(0.5, 0.5),
+"update": 0,
+"values": [1600.0, 960.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lt075"]
+_data = {
+&"RESET": SubResource("Animation_lt075"),
+&"curtains-close": SubResource("Animation_wwqub")
+}
+
+[node name="MainGame" type="Node" unique_id=1162819044]
+script = ExtResource("1_lt075")
+
+[node name="MainMenu" type="Control" parent="." unique_id=708403806]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="MainMenu" unique_id=296872703]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 72.0
+offset_right = 480.0
+offset_bottom = 173.0
+text = "start tutorial or smth"
+
+[node name="Transition" type="Node2D" parent="." unique_id=1737316323]
+z_index = 50
+
+[node name="Left" type="Sprite2D" parent="Transition" unique_id=1247253128]
+position = Vector2(-320, 360)
+texture = ExtResource("1_wwqub")
+
+[node name="Right" type="Sprite2D" parent="Transition" unique_id=1064707774]
+position = Vector2(1600, 360)
+scale = Vector2(-1, 1)
+texture = ExtResource("1_wwqub")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Transition" unique_id=1769170878]
+libraries/ = SubResource("AnimationLibrary_lt075")

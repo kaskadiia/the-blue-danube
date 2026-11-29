@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c04fnw8nrmo5w"
-path="res://.godot/imported/blank_note.png-b7352f87088cbd1214ac20a7a04600ff.ctex"
+uid="uid://b347tqvg7nt48"
+path="res://.godot/imported/half_curtains.png-a172f9bc5f002efa01e70dd1a3f55833.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/blank_note.png"
-dest_files=["res://.godot/imported/blank_note.png-b7352f87088cbd1214ac20a7a04600ff.ctex"]
+source_file="res://assets/images/rhythm-elements/half_curtains.png"
+dest_files=["res://.godot/imported/half_curtains.png-a172f9bc5f002efa01e70dd1a3f55833.ctex"]
 
 [params]
 

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="On the Beautiful Blue Danube"
-run/main_scene="uid://bplt7nhtf4opx"
+run/main_scene="uid://tqhr486cqjpr"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -30,6 +30,7 @@ enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 
 folder_colors={
 "res://assets/": "red",
+"res://assets/images/": "orange",
 "res://src/": "purple",
 "res://src/charts/": "yellow",
 "res://src/scenes/": "teal",
