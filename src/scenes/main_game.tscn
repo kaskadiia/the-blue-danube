@@ -56,6 +56,7 @@ _data = {
 script = ExtResource("1_lt075")
 
 [node name="MainMenu" type="Control" parent="." unique_id=708403806]
+z_index = 10
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -71,17 +72,20 @@ offset_right = 480.0
 offset_bottom = 173.0
 text = "start tutorial or smth"
 
-[node name="Transition" type="Node2D" parent="." unique_id=1737316323]
+[node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=2068142093]
+layer = 50
+
+[node name="Transition" type="Node2D" parent="TransitionLayer" unique_id=1737316323]
 z_index = 50
 
-[node name="Left" type="Sprite2D" parent="Transition" unique_id=1247253128]
+[node name="Left" type="Sprite2D" parent="TransitionLayer/Transition" unique_id=1247253128]
 position = Vector2(-320, 360)
 texture = ExtResource("1_wwqub")
 
-[node name="Right" type="Sprite2D" parent="Transition" unique_id=1064707774]
+[node name="Right" type="Sprite2D" parent="TransitionLayer/Transition" unique_id=1064707774]
 position = Vector2(1600, 360)
 scale = Vector2(-1, 1)
 texture = ExtResource("1_wwqub")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Transition" unique_id=1769170878]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="TransitionLayer/Transition" unique_id=1769170878]
 libraries/ = SubResource("AnimationLibrary_lt075")

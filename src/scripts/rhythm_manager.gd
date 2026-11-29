@@ -1,11 +1,12 @@
 extends Node2D
 
+signal game_concluded(scene, extraAction : Array,  data : Dictionary) #TODO: more info
+
 @onready var Conductor : AudioStreamPlayer = $Conductor
 @onready var SoundEffectPlayer : AudioStreamPlayer = $SoundEffectPlayer
-@onready var Combo : Label = $GUI/Combo
-@onready var Score : Label = $GUI/Score
-@onready var Judgement : Label = $GUI/Judgement
-@onready var BlankNote : Resource = preload("uid://t0wg7ompi67p")
+@onready var PrimaryGUI : Control = $GUI
+@onready var Results : Sprite2D = $ResultsLayer/Results
+@onready var Canvas : CanvasModulate = $CanvasModulate
 
 # Song Information
 @export var chartPath : String = "res://src/charts/Slow Steps.json"
@@ -23,9 +24,11 @@ var timingWindows : Dictionary = { # defaults
 # Settings
 @export var hitSound : Resource
 @export var playerOffset : float
+@export var blankNote : Resource
 
 # Game Information
-@export var combo : int = 0
+@export var highCombo : int = 0
+var combo : int = 0
 @export var score : int = 0
 
 var beat : float
@@ -39,10 +42,11 @@ func _ready() -> void:
 
 	# TODO: Some of ones below should be set from settings in the future!!
 	Conductor.stream = song
+	blankNote = load("uid://t0wg7ompi67p")
 	hitSound = load("uid://bhvhrk063r1h7")
 	SoundEffectPlayer.stream = hitSound
 	playerOffset = 0.3
-	judgementPos = Judgement.position
+	judgementPos = PrimaryGUI.find_child("Judgement").position
 	DriverLatency = AudioServer.get_output_latency()
 
 	await get_tree().create_timer(3).timeout
@@ -52,6 +56,22 @@ func _ready() -> void:
 		await get_tree().create_timer(60/bpm).timeout
 
 	Conductor.play()
+	Conductor.finished.connect(func():
+		self.process_mode = Node.PROCESS_MODE_DISABLED
+		Results.process_mode = Node.PROCESS_MODE_ALWAYS
+		Results.show()
+
+		Canvas.color = Color(0.184, 0.184, 0.184, 1.0)
+
+		var ResultsGUI : Control = Results.find_child("GUI")
+		ResultsGUI.find_child("Combo").text = "Highest Combo: " + str(highCombo)
+		ResultsGUI.find_child("Score").text = "Score: " + str(score)
+
+		var Exit : Button = ResultsGUI.find_child("Exit")
+		Exit.pressed.connect(func():
+			Results.process_mode = Node.PROCESS_MODE_DISABLED
+			game_concluded.emit(null, ["freeSelf", "toggleMainMenu"], {"selfNode" : self}))
+	)
 
 var DriverLatency : float
 func _process(_delta: float) -> void:
@@ -98,6 +118,7 @@ var judgementPos : Vector2
 var tween : Tween
 func checkJudgement(judgement : String) -> void:
 	# Judgement text
+	var Judgement = PrimaryGUI.find_child("Judgement")
 	Judgement.text = judgement
 	Judgement.position = judgementPos
 	Judgement.modulate.a = 1.0
@@ -121,8 +142,11 @@ func checkJudgement(judgement : String) -> void:
 	elif judgement == "Misstep...":
 		combo = 0
 
-	Combo.text = "Combo: " + str(combo)
-	Score.text = "Score: " + str(score)
+	if combo >= highCombo:
+		highCombo = combo
+
+	PrimaryGUI.find_child("Combo").text = "Combo: " + str(combo)
+	PrimaryGUI.find_child("Score").text = "Score: " + str(score)
 
 	# print(str(nextBeat) + " : " + str(lastReadBeat + beatsPerBar))
 
@@ -174,7 +198,7 @@ func renderNotes() -> void:
 		for i in totalNotes:
 			var visibleNote : Sprite2D = Sprite2D.new()
 			visibleNote.name = "Note"
-			visibleNote.texture = BlankNote
+			visibleNote.texture = blankNote
 			visibleNote.position = Vector2(spacing * (i + 1), notesRenderAtY + 10)
 			visibleNote.scale = Vector2(75,75) / visibleNote.get_rect().size
 

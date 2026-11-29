@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cevripbtgss3n" path="res://assets/images/rhythm-elements/note_board.png" id="2_6bkya"]
 [ext_resource type="Texture2D" uid="uid://k3dfquqpdiyf" path="res://assets/images/rhythm-elements/stage.png" id="3_dr1bv"]
 [ext_resource type="Texture2D" uid="uid://5glbltq12xg" path="res://assets/images/rhythm-elements/stage_bg_standard.png" id="4_es4v5"]
+[ext_resource type="Texture2D" uid="uid://bkl7bdc10p481" path="res://assets/images/rhythm-elements/board.png" id="5_es4v5"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_bai2n"]
 font_size = 40
@@ -71,3 +72,55 @@ texture = ExtResource("3_dr1bv")
 [node name="StageBackground" type="Sprite2D" parent="Stage" unique_id=1365028648]
 z_index = -1
 texture = ExtResource("4_es4v5")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1581956492]
+
+[node name="ResultsLayer" type="CanvasLayer" parent="." unique_id=382617698]
+
+[node name="Results" type="Sprite2D" parent="ResultsLayer" unique_id=702221177]
+process_mode = 4
+visible = false
+z_index = 5
+position = Vector2(640, 360)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("5_es4v5")
+
+[node name="GUI" type="Control" parent="ResultsLayer/Results" unique_id=258352596]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -640.0
+offset_top = -360.0
+offset_right = -640.0
+offset_bottom = -360.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Combo" type="Label" parent="ResultsLayer/Results/GUI" unique_id=902544727]
+layout_mode = 0
+offset_left = 112.22222
+offset_top = 276.6667
+offset_right = 412.22223
+offset_bottom = 336.6667
+text = "Highest Combo: 0"
+label_settings = SubResource("LabelSettings_bai2n")
+vertical_alignment = 1
+
+[node name="Score" type="Label" parent="ResultsLayer/Results/GUI" unique_id=2083419608]
+layout_mode = 0
+offset_left = 112.22222
+offset_top = 331.6667
+offset_right = 412.22223
+offset_bottom = 391.6667
+text = "Score: 0"
+label_settings = SubResource("LabelSettings_bai2n")
+vertical_alignment = 1
+
+[node name="Exit" type="Button" parent="ResultsLayer/Results/GUI" unique_id=1958999575]
+layout_mode = 0
+offset_left = 797.77783
+offset_top = 357.7778
+offset_right = 993.33344
+offset_bottom = 468.88892
+text = "bai bai"
