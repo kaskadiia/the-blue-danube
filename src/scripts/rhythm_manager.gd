@@ -14,10 +14,9 @@ var song : Resource
 var bpm : float
 var beatsPerBar : float
 var songOffset : float
-var timingWindows : Dictionary = { # defaults
-	"Beautiful!!" : {"Timing" : 0.025, "Score" : 300},
-	"Perfect!" : {"Timing" : 0.05, "Score" : 150},
-	"Great!" : {"Timing" : 0.1, "Score" : 100},
+var timingWindows : Dictionary = {
+	"Wonderful!" : {"Timing" : 0.05, "Score" : 300},
+	"Great!" : {"Timing" : 0.1, "Score" : 150},
 	"Okay..." : {"Timing" : 0.15, "Score" : 50},
 }
 
@@ -30,6 +29,8 @@ var timingWindows : Dictionary = { # defaults
 @export var highCombo : int = 0
 var combo : int = 0
 @export var score : int = 0
+var maxScore : int = 0
+@export var accuracy : float = 100.0
 
 var beat : float
 var timestamp : float
@@ -39,6 +40,12 @@ var CHART : Array
 
 func _ready() -> void:
 	_loadJSON(chartPath)
+
+	var maxCombo : int = 0
+	for note in CHART:
+		if note["Side"] != "none":
+			maxCombo += 1
+			maxScore += timingWindows["Wonderful!"]["Score"] * (1 + clamp((0.01 * (maxCombo - 1)), 0, 1))
 
 	# TODO: Some of ones below should be set from settings in the future!!
 	Conductor.stream = song
@@ -56,6 +63,8 @@ func _ready() -> void:
 		await get_tree().create_timer(60/bpm).timeout
 
 	Conductor.play()
+
+	# SONG COMPLETION
 	Conductor.finished.connect(func():
 		self.process_mode = Node.PROCESS_MODE_DISABLED
 		Results.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -66,6 +75,7 @@ func _ready() -> void:
 		var ResultsGUI : Control = Results.find_child("GUI")
 		ResultsGUI.find_child("Combo").text = "Highest Combo: " + str(highCombo)
 		ResultsGUI.find_child("Score").text = "Score: " + str(score)
+		ResultsGUI.find_child("Accuracy").text = "Accuracy: " + str(accuracy) + "%"
 
 		var Exit : Button = ResultsGUI.find_child("Exit")
 		Exit.pressed.connect(func():
@@ -99,20 +109,21 @@ func _input(event: InputEvent) -> void:
 		for judgement in timingWindows:
 			if abs(nextTimestamp - timestamp) <= timingWindows[judgement]["Timing"]:
 				if (not CHART.is_empty()) and (side == CHART[0]["Side"] or CHART[0]["Side"] == "any"):
+					removeNoteAtZero()
 					checkJudgement(judgement)
-					removeNoteAtZero()
 				else:
-					checkJudgement("Misstep...")
 					removeNoteAtZero()
+					checkJudgement("Misstep...")
 				# print(str(timestamp) + " : " + str(nextTimestamp))
 				return
 		# If none of the judgements land
 		checkJudgement("Misstep...")
 
-	if event.is_action_pressed("left_hit"):
-		judge.call("left")
-	elif event.is_action_pressed("right_hit"):
-		judge.call("right")
+	if Conductor.playing == true:
+		if event.is_action_pressed("left_hit"):
+			judge.call("left")
+		elif event.is_action_pressed("right_hit"):
+			judge.call("right")
 
 var judgementPos : Vector2
 var tween : Tween
@@ -135,15 +146,18 @@ func checkJudgement(judgement : String) -> void:
 		tween.play()
 	)
 
-	# Score and combo text
+	# GUI texts
 	if ["Okay...","Misstep..."].find(judgement) == -1:
 		combo += 1
 		score += roundi(timingWindows[judgement]["Score"] * (1 + clamp((0.01 * (combo - 1)), 0, 1)))
 	elif judgement == "Misstep...":
 		combo = 0
-
 	if combo >= highCombo:
 		highCombo = combo
+
+	if maxScore != 0:
+		var accCalculation : float = (float(score) / maxScore) * 100
+		accuracy = snappedf(accCalculation, 0.01)
 
 	PrimaryGUI.find_child("Combo").text = "Combo: " + str(combo)
 	PrimaryGUI.find_child("Score").text = "Score: " + str(score)

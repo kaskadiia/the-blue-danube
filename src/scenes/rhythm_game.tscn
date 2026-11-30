@@ -38,9 +38,9 @@ vertical_alignment = 1
 [node name="Score" type="Label" parent="GUI" unique_id=860873615]
 layout_mode = 0
 offset_left = 32.0
-offset_top = 87.0
+offset_top = 92.0
 offset_right = 332.0
-offset_bottom = 147.0
+offset_bottom = 152.0
 text = "Score: 0"
 label_settings = SubResource("LabelSettings_bai2n")
 vertical_alignment = 1
@@ -109,10 +109,10 @@ vertical_alignment = 1
 
 [node name="Score" type="Label" parent="ResultsLayer/Results/GUI" unique_id=2083419608]
 layout_mode = 0
-offset_left = 112.22222
-offset_top = 331.6667
-offset_right = 412.22223
-offset_bottom = 391.6667
+offset_left = 106.666664
+offset_top = 347.7778
+offset_right = 406.66666
+offset_bottom = 407.7778
 text = "Score: 0"
 label_settings = SubResource("LabelSettings_bai2n")
 vertical_alignment = 1
@@ -124,3 +124,13 @@ offset_top = 357.7778
 offset_right = 993.33344
 offset_bottom = 468.88892
 text = "bai bai"
+
+[node name="Accuracy" type="Label" parent="ResultsLayer/Results/GUI" unique_id=1176407958]
+layout_mode = 0
+offset_left = 120.00001
+offset_top = 414.44446
+offset_right = 420.0
+offset_bottom = 474.44446
+text = "Accuracy: 100.0%"
+label_settings = SubResource("LabelSettings_bai2n")
+vertical_alignment = 1
