@@ -1,11 +1,12 @@
 extends Node2D
 
+#region Game Setup
 signal game_concluded(scene, extraAction : Array,  data : Dictionary) #TODO: more info
 
 @onready var Conductor : AudioStreamPlayer = $Conductor
 @onready var SoundEffectPlayer : AudioStreamPlayer = $SoundEffectPlayer
 @onready var PrimaryGUI : Control = $GUI
-@onready var Results : Sprite2D = $ResultsLayer/Results
+@onready var Results : Control = $ResultsLayer/GUI
 @onready var Canvas : CanvasModulate = $CanvasModulate
 
 # Song Information
@@ -24,6 +25,13 @@ var timingWindows : Dictionary = {
 @export var hitSound : Resource
 @export var playerOffset : float
 @export var blankNote : Resource
+@export var character : String = "Rosa" # Default
+var charSprites : Dictionary = { # TODO: rhythm char sprite, add more end screen sprites depending on accuracy?
+	"Rosa" : {
+		"Rhythm" : "",
+		"EndScreen" : "uid://du1lm6kk7m2rn"
+	}
+}
 
 # Game Information
 @export var highCombo : int = 0
@@ -48,6 +56,7 @@ func _ready() -> void:
 			maxScore += timingWindows["Wonderful!"]["Score"] * (1 + clamp((0.01 * (maxCombo - 1)), 0, 1))
 
 	# TODO: Some of ones below should be set from settings in the future!!
+	# Loading song info and settings
 	Conductor.stream = song
 	blankNote = load("uid://t0wg7ompi67p")
 	hitSound = load("uid://bhvhrk063r1h7")
@@ -55,6 +64,7 @@ func _ready() -> void:
 	playerOffset = 0.3
 	judgementPos = PrimaryGUI.find_child("Judgement").position
 	DriverLatency = AudioServer.get_output_latency()
+	Results.find_child("Character").texture = load(charSprites[character]["EndScreen"])
 
 	await get_tree().create_timer(3).timeout
 	renderNotes()
@@ -72,17 +82,31 @@ func _ready() -> void:
 
 		Canvas.color = Color(0.184, 0.184, 0.184, 1.0)
 
-		var ResultsGUI : Control = Results.find_child("GUI")
-		ResultsGUI.find_child("Combo").text = "Highest Combo: " + str(highCombo)
-		ResultsGUI.find_child("Score").text = "Score: " + str(score)
-		ResultsGUI.find_child("Accuracy").text = "Accuracy: " + str(accuracy) + "%"
+		var NoteBoard : Control = Results.find_child("NoteBoard")
+		NoteBoard.find_child("Combo").text = "Highest Combo: " + str(highCombo)
+		NoteBoard.find_child("Score").text = "Score: " + str(score)
+		NoteBoard.find_child("Accuracy").text = "Accuracy: " + str(accuracy) + "%"
 
-		var Exit : Button = ResultsGUI.find_child("Exit")
+		var Exit : Button = NoteBoard.find_child("Exit")
 		Exit.pressed.connect(func():
 			Results.process_mode = Node.PROCESS_MODE_DISABLED
 			game_concluded.emit(null, ["freeSelf", "toggleMainMenu"], {"selfNode" : self}))
 	)
 
+func _loadJSON(path : String) -> void:
+	if not FileAccess.file_exists(path):
+		push_error("Chart does not exist!")
+		return
+	var jsonData = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if jsonData:
+		song = load(jsonData["uid"])
+		bpm = jsonData["bpm"]
+		beatsPerBar = jsonData["beatsPerBar"]
+		songOffset = jsonData["songOffset"]
+		CHART = jsonData["notes"]
+#endregion
+
+#region Input Logic
 var DriverLatency : float
 func _process(_delta: float) -> void:
 	timestamp = Conductor.get_playback_position() - AudioServer.get_time_to_next_mix() - DriverLatency - songOffset - playerOffset
@@ -167,19 +191,9 @@ func checkJudgement(judgement : String) -> void:
 func removeNoteAtZero() -> void:
 	if not CHART.is_empty():
 		CHART.remove_at(0)
+#endregion
 
-func _loadJSON(path : String) -> void:
-	if not FileAccess.file_exists(path):
-		push_error("Chart does not exist!")
-		return
-	var jsonData = JSON.parse_string(FileAccess.get_file_as_string(path))
-	if jsonData:
-		song = load(jsonData["uid"])
-		bpm = jsonData["bpm"]
-		beatsPerBar = jsonData["beatsPerBar"]
-		songOffset = jsonData["songOffset"]
-		CHART = jsonData["notes"]
-
+#region Note Rendering
 # TODO: Render TWO bars instead of one?!?? :shock: :woah: (more readability)
 # TODO: empty bars will not render!
 const notesRenderAtY : int = 648
@@ -254,3 +268,4 @@ func tweenNoteTransparency(noteTable : Array[Sprite2D], alpha : float = 1.0, que
 				i.queue_free()
 				noteTween.kill()
 		)
+#endregion

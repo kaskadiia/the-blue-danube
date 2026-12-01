@@ -2,6 +2,57 @@
 
 [ext_resource type="Script" uid="uid://w5er67h2nug6" path="res://src/scenes/main_game.gd" id="1_lt075"]
 [ext_resource type="Texture2D" uid="uid://b347tqvg7nt48" path="res://assets/images/rhythm-elements/half_curtains.png" id="1_wwqub"]
+[ext_resource type="Texture2D" uid="uid://d05a6f5tmhc68" path="res://assets/images/ui/9_slice_board.png" id="2_m7syd"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m7syd"]
+texture = ExtResource("2_m7syd")
+texture_margin_left = 32.0
+texture_margin_top = 32.0
+texture_margin_right = 32.0
+texture_margin_bottom = 32.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_m7syd"]
+load_path = "res://.godot/imported/9_slice_board.png-beebeb6bf2140a50f9f0a22fe18ed53e.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_c5f53"]
+texture = SubResource("CompressedTexture2D_m7syd")
+texture_margin_left = 32.0
+texture_margin_top = 32.0
+texture_margin_right = 32.0
+texture_margin_bottom = 32.0
+modulate_color = Color(0.926511, 0.926511, 0.926511, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_c5f53"]
+load_path = "res://.godot/imported/9_slice_board.png-beebeb6bf2140a50f9f0a22fe18ed53e.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wrvd8"]
+texture = SubResource("CompressedTexture2D_c5f53")
+texture_margin_left = 32.0
+texture_margin_top = 32.0
+texture_margin_right = 32.0
+texture_margin_bottom = 32.0
+modulate_color = Color(1.0789914, 1.0789914, 1.0789914, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1he1f"]
+load_path = "res://.godot/imported/9_slice_board.png-beebeb6bf2140a50f9f0a22fe18ed53e.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xt4wc"]
+texture = SubResource("CompressedTexture2D_1he1f")
+texture_margin_left = 32.0
+texture_margin_top = 32.0
+texture_margin_right = 32.0
+texture_margin_bottom = 32.0
+modulate_color = Color(0.5370987, 0.5370987, 0.5370987, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_br2bk"]
+load_path = "res://.godot/imported/9_slice_board.png-beebeb6bf2140a50f9f0a22fe18ed53e.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_x7nv6"]
+texture = SubResource("CompressedTexture2D_br2bk")
+texture_margin_left = 32.0
+texture_margin_top = 32.0
+texture_margin_right = 32.0
+texture_margin_bottom = 32.0
 
 [sub_resource type="Animation" id="Animation_lt075"]
 length = 0.001
@@ -66,10 +117,15 @@ grow_vertical = 2
 
 [node name="Button" type="Button" parent="MainMenu" unique_id=296872703]
 layout_mode = 0
-offset_left = 38.0
+offset_left = 74.0
 offset_top = 72.0
-offset_right = 480.0
-offset_bottom = 173.0
+offset_right = 520.0
+offset_bottom = 226.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_m7syd")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_c5f53")
+theme_override_styles/hover = SubResource("StyleBoxTexture_wrvd8")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_xt4wc")
+theme_override_styles/focus = SubResource("StyleBoxTexture_x7nv6")
 text = "start tutorial or smth"
 
 [node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=2068142093]
