@@ -16,8 +16,8 @@ var bpm : float
 var beatsPerBar : float
 var songOffset : float
 var timingWindows : Dictionary = {
-	"Wonderful!" : {"Timing" : 0.05, "Score" : 300},
-	"Great!" : {"Timing" : 0.1, "Score" : 150},
+	"Wonderful!" : {"Timing" : 0.05, "Score" : 150},
+	"Great!" : {"Timing" : 0.1, "Score" : 100},
 	"Okay..." : {"Timing" : 0.15, "Score" : 50},
 }
 
@@ -30,6 +30,10 @@ var charSprites : Dictionary = { # TODO: rhythm char sprite, add more end screen
 	"Rosa" : {
 		"Rhythm" : "",
 		"EndScreen" : "uid://du1lm6kk7m2rn"
+	},
+	"Amalie" : {
+		"Rhythm" : "",
+		"EndScreen" : "uid://c4q0tt8o1lguw"
 	}
 }
 

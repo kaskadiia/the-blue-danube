@@ -2,14 +2,18 @@
 
 [ext_resource type="Script" uid="uid://dr4uoqdpv6sff" path="res://src/scripts/rhythm_manager.gd" id="1_a1b2q"]
 [ext_resource type="Texture2D" uid="uid://ofopemxd22kl" path="res://assets/images/ui/9_slice_board_paper.png" id="2_es4v5"]
+[ext_resource type="FontFile" uid="uid://bf2m5hagmfp3c" path="res://assets/fonts/Newsreader-VariableFont_opsz,wght.ttf" id="2_wr8yu"]
 [ext_resource type="Texture2D" uid="uid://k3dfquqpdiyf" path="res://assets/images/rhythm-elements/stage.png" id="3_dr1bv"]
+[ext_resource type="FontFile" uid="uid://b74uq2ryeiiek" path="res://assets/fonts/GreatVibes-Regular.ttf" id="3_gldgs"]
 [ext_resource type="Texture2D" uid="uid://5glbltq12xg" path="res://assets/images/rhythm-elements/stage_bg_standard.png" id="4_es4v5"]
 [ext_resource type="Texture2D" uid="uid://d05a6f5tmhc68" path="res://assets/images/ui/9_slice_board.png" id="5_es4v5"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_bai2n"]
+font = ExtResource("2_wr8yu")
 font_size = 40
 
 [sub_resource type="LabelSettings" id="LabelSettings_a1b2q"]
+font = ExtResource("3_gldgs")
 font_size = 64
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2x5dm"]
@@ -197,6 +201,7 @@ offset_left = 26.0
 offset_top = 535.0
 offset_right = 550.0
 offset_bottom = 622.0
+theme_override_fonts/font = ExtResource("2_wr8yu")
 theme_override_styles/normal = SubResource("StyleBoxTexture_2x5dm")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_wr8yu")
 theme_override_styles/hover = SubResource("StyleBoxTexture_gldgs")
