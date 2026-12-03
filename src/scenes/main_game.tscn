@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://w5er67h2nug6" path="res://src/scenes/main_game.gd" id="1_lt075"]
 [ext_resource type="Texture2D" uid="uid://b347tqvg7nt48" path="res://assets/images/rhythm-elements/half_curtains.png" id="1_wwqub"]
+[ext_resource type="FontFile" uid="uid://bf2m5hagmfp3c" path="res://assets/fonts/Newsreader-VariableFont_opsz,wght.ttf" id="2_c5f53"]
 [ext_resource type="Texture2D" uid="uid://d05a6f5tmhc68" path="res://assets/images/ui/9_slice_board.png" id="2_m7syd"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m7syd"]
@@ -121,6 +122,7 @@ offset_left = 74.0
 offset_top = 72.0
 offset_right = 520.0
 offset_bottom = 226.0
+theme_override_fonts/font = ExtResource("2_c5f53")
 theme_override_styles/normal = SubResource("StyleBoxTexture_m7syd")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_c5f53")
 theme_override_styles/hover = SubResource("StyleBoxTexture_wrvd8")

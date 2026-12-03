@@ -11,14 +11,16 @@ signal game_concluded(scene, extraAction : Array,  data : Dictionary) #TODO: mor
 
 # Song Information
 @export var chartPath : String = "res://src/charts/Slow Steps.json"
+var songName : String
+var artistName : String
 var song : Resource
 var bpm : float
 var beatsPerBar : float
 var songOffset : float
 var timingWindows : Dictionary = {
-	"Wonderful!" : {"Timing" : 0.05, "Score" : 150},
-	"Great!" : {"Timing" : 0.1, "Score" : 100},
-	"Okay..." : {"Timing" : 0.15, "Score" : 50},
+	"Wonderful!" : {"Timing" : 0.05, "Score" : 150, "Color" : "c3a0ee"},
+	"Great!" : {"Timing" : 0.1, "Score" : 100, "Color" : "7dcb89"},
+	"Okay..." : {"Timing" : 0.15, "Score" : 50, "Color" : "fbd38d"},
 }
 
 # Settings
@@ -43,6 +45,12 @@ var combo : int = 0
 @export var score : int = 0
 var maxScore : int = 0
 @export var accuracy : float = 100.0
+@export var noteCounters : Dictionary = {
+	"Wonderful!" : 0,
+	"Great!" : 0,
+	"Okay..." : 0,
+	"Misstep..." : 0,
+}
 
 var beat : float
 var timestamp : float
@@ -80,18 +88,40 @@ func _ready() -> void:
 
 	# SONG COMPLETION
 	Conductor.finished.connect(func():
+		await get_tree().create_timer(3).timeout
 		self.process_mode = Node.PROCESS_MODE_DISABLED
 		Results.process_mode = Node.PROCESS_MODE_ALWAYS
 		Results.show()
 
 		Canvas.color = Color(0.184, 0.184, 0.184, 1.0)
+		print('hi')
 
-		var NoteBoard : Control = Results.find_child("NoteBoard")
-		NoteBoard.find_child("Combo").text = "Highest Combo: " + str(highCombo)
-		NoteBoard.find_child("Score").text = "Score: " + str(score)
-		NoteBoard.find_child("Accuracy").text = "Accuracy: " + str(accuracy) + "%"
+		var endCharacter : TextureRect = Results.find_child("Character")
+		var InfoBoard : NinePatchRect = Results.find_child("InfoBoard")
+		InfoBoard.find_child("SongTitle").text = songName
+		InfoBoard.find_child("ArtistName").text = artistName
+		InfoBoard.find_child("Combo").text = "Highest Combo: " + str(highCombo)
+		InfoBoard.find_child("Score").text = "Score: " + str(score)
+		InfoBoard.find_child("Accuracy").text = "Accuracy: " + str(accuracy) + "%"
+		print('hi2')
 
-		var Exit : Button = NoteBoard.find_child("Exit")
+		#InfoBoard.position.x = -1250.0
+		#var infoBoardTween = create_tween()
+		#print('hi3')
+		#infoBoardTween.tween_property(InfoBoard, "position:x", 600.0, 1.0).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		#infoBoardTween.finished.connect(func():
+			#endCharacter.position.y += 25
+			#print("hi4")
+			#create_tween().tween_property(endCharacter, "position:y", endCharacter.position.y - 25.0, 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+			#endCharacter.show())
+
+		var NotesInfo : NinePatchRect = InfoBoard.find_child("NotesInfo")
+		NotesInfo.find_child("Misstep").text = "Misstep: " + str(noteCounters["Misstep..."])
+		NotesInfo.find_child("Okay").text = "Okay: " + str(noteCounters["Okay..."])
+		NotesInfo.find_child("Great").text = "Great: " + str(noteCounters["Great!"])
+		NotesInfo.find_child("Wonderful").text = "Wonderful: " + str(noteCounters["Wonderful!"])
+
+		var Exit : Button = InfoBoard.find_child("Exit")
 		Exit.pressed.connect(func():
 			Results.process_mode = Node.PROCESS_MODE_DISABLED
 			game_concluded.emit(null, ["freeSelf", "toggleMainMenu"], {"selfNode" : self}))
@@ -104,6 +134,8 @@ func _loadJSON(path : String) -> void:
 	var jsonData = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if jsonData:
 		song = load(jsonData["uid"])
+		songName = jsonData["title"]
+		artistName = jsonData["artist"]
 		bpm = jsonData["bpm"]
 		beatsPerBar = jsonData["beatsPerBar"]
 		songOffset = jsonData["songOffset"]
@@ -147,25 +179,32 @@ func _input(event: InputEvent) -> void:
 		# If none of the judgements land
 		checkJudgement("Misstep...")
 
-	if Conductor.playing == true:
-		if event.is_action_pressed("left_hit"):
-			judge.call("left")
-		elif event.is_action_pressed("right_hit"):
-			judge.call("right")
+	if event.is_action_pressed("left_hit"):
+		judge.call("left")
+	elif event.is_action_pressed("right_hit"):
+		judge.call("right")
 
 var judgementPos : Vector2
 var tween : Tween
 func checkJudgement(judgement : String) -> void:
-	# Judgement text
-	var Judgement = PrimaryGUI.find_child("Judgement")
+	noteCounters[judgement] += 1
+
+	var Combo : Label = PrimaryGUI.find_child("Combo")
+	var Score : Label = PrimaryGUI.find_child("Score")
+	var Judgement : Label = PrimaryGUI.find_child("Judgement")
 	Judgement.text = judgement
 	Judgement.position = judgementPos
+	if judgement != "Misstep...":
+		Judgement.modulate = Color(timingWindows[judgement]["Color"])
+	else:
+		Judgement.modulate = Color("ff648c")
 	Judgement.modulate.a = 1.0
 
+	# Judgement tween
 	if tween:
 		tween.kill()
 	tween = create_tween()
-	tween.tween_property(Judgement, "position", Vector2(Judgement.position.x, Judgement.position.y - 10), 0.5)\
+	tween.tween_property(Judgement, "position", Vector2(Judgement.position.x, Judgement.position.y - 5.0), 0.5)\
 		.set_trans(Tween.TRANS_CUBIC)\
 		.set_ease(Tween.EASE_OUT)
 	tween.finished.connect(func():
@@ -182,13 +221,17 @@ func checkJudgement(judgement : String) -> void:
 		combo = 0
 	if combo >= highCombo:
 		highCombo = combo
+	Combo.scale = Vector2(1.1,1.1)
+	create_tween().tween_property(Combo, "scale", Vector2(1.0,1.0), 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	Score.position.y -= 2.0
+	create_tween().tween_property(Score,  "position:y", Score.position.y + 2.0, 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 	if maxScore != 0:
 		var accCalculation : float = (float(score) / maxScore) * 100
 		accuracy = snappedf(accCalculation, 0.01)
 
-	PrimaryGUI.find_child("Combo").text = "Combo: " + str(combo)
-	PrimaryGUI.find_child("Score").text = "Score: " + str(score)
+	PrimaryGUI.find_child("Combo").text = str(combo)
+	PrimaryGUI.find_child("Score").text = str(score)
 
 	# print(str(nextBeat) + " : " + str(lastReadBeat + beatsPerBar))
 
