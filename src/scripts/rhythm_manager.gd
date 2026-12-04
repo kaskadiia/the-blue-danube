@@ -6,6 +6,7 @@ signal game_concluded(scene, extraAction : Array,  data : Dictionary) #TODO: mor
 @onready var Conductor : AudioStreamPlayer = $Conductor
 @onready var SoundEffectPlayer : AudioStreamPlayer = $SoundEffectPlayer
 @onready var PrimaryGUI : Control = $GUI
+@onready var ResultsLayer : CanvasLayer = $ResultsLayer
 @onready var Results : Control = $ResultsLayer/GUI
 @onready var Canvas : CanvasModulate = $CanvasModulate
 
@@ -94,26 +95,16 @@ func _ready() -> void:
 		Results.show()
 
 		Canvas.color = Color(0.184, 0.184, 0.184, 1.0)
-		print('hi')
 
-		var endCharacter : TextureRect = Results.find_child("Character")
 		var InfoBoard : NinePatchRect = Results.find_child("InfoBoard")
 		InfoBoard.find_child("SongTitle").text = songName
 		InfoBoard.find_child("ArtistName").text = artistName
 		InfoBoard.find_child("Combo").text = "Highest Combo: " + str(highCombo)
 		InfoBoard.find_child("Score").text = "Score: " + str(score)
 		InfoBoard.find_child("Accuracy").text = "Accuracy: " + str(accuracy) + "%"
-		print('hi2')
 
-		#InfoBoard.position.x = -1250.0
-		#var infoBoardTween = create_tween()
-		#print('hi3')
-		#infoBoardTween.tween_property(InfoBoard, "position:x", 600.0, 1.0).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		#infoBoardTween.finished.connect(func():
-			#endCharacter.position.y += 25
-			#print("hi4")
-			#create_tween().tween_property(endCharacter, "position:y", endCharacter.position.y - 25.0, 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-			#endCharacter.show())
+		#ResultsLayer.offset.y += 20
+		#create_tween().tween_property(ResultsLayer, "offset", Vector2(0,0), 1.0).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 		var NotesInfo : NinePatchRect = InfoBoard.find_child("NotesInfo")
 		NotesInfo.find_child("Misstep").text = "Misstep: " + str(noteCounters["Misstep..."])

@@ -1,21 +1,32 @@
 extends Node
 
-@onready var start : Button = $MainMenu/Button #TEMPORARY, DO A MAIN MENU MANAGER LATER
 @onready var MainMenu : Control = $MainMenu
+@onready var Buttons : Control = $MainMenu/Buttons
 @onready var SceneTransitionAnim : AnimationPlayer = $TransitionLayer/Transition/AnimationPlayer
+@onready var MusicPlayer : AudioStreamPlayer = $MusicPlayer
+@onready var SoundEffectPlayer : AudioStreamPlayer = $SoundEffectPlayer
 
 @export var rhythmGameNode : Node2D
 
 func _ready() -> void:
-	# Rhythm Play
-	start.pressed.connect(func():
-		MainMenu.process_mode = Node.PROCESS_MODE_DISABLED
-		sceneTransition(preload("uid://bplt7nhtf4opx"), ["toggleMainMenu"]))
+	for button : Button in Buttons.get_children():
+		match button.name:
+			"RhythmPlay":
+				button.pressed.connect(func():
+					print('hi')
+					MainMenu.process_mode = Node.PROCESS_MODE_DISABLED
+					sceneTransition(preload("uid://bplt7nhtf4opx"), ["toggleMainMenu"]))
+			"Story":
+				pass
+			"Settings":
+				button.pressed.connect(func():
+					pass)
 
 func _process(_delta: float) -> void:
 	pass
 
 func sceneTransition(scene, extraAction : Array, data : Dictionary = {}):
+	print("ji")
 	SceneTransitionAnim.play("curtains-close")
 	await SceneTransitionAnim.animation_finished
 

@@ -346,6 +346,7 @@ offset_top = 535.0
 offset_right = 550.0
 offset_bottom = 622.0
 theme_override_fonts/font = ExtResource("2_wr8yu")
+theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("StyleBoxTexture_2x5dm")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_wr8yu")
 theme_override_styles/hover = SubResource("StyleBoxTexture_gldgs")

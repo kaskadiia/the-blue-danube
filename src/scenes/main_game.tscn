@@ -4,6 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://b347tqvg7nt48" path="res://assets/images/rhythm-elements/half_curtains.png" id="1_wwqub"]
 [ext_resource type="FontFile" uid="uid://bf2m5hagmfp3c" path="res://assets/fonts/Newsreader-VariableFont_opsz,wght.ttf" id="2_c5f53"]
 [ext_resource type="Texture2D" uid="uid://d05a6f5tmhc68" path="res://assets/images/ui/9_slice_board.png" id="2_m7syd"]
+[ext_resource type="Texture2D" uid="uid://cxbmootkgl8qo" path="res://assets/images/ui/donau.png" id="5_c5f53"]
+[ext_resource type="Texture2D" uid="uid://bnoew7e761sih" path="res://assets/images/ui/title_card.png" id="6_xt4wc"]
+[ext_resource type="Texture2D" uid="uid://du1lm6kk7m2rn" path="res://assets/images/character-sprites/rosa1_neutral.png" id="7_br2bk"]
+[ext_resource type="Texture2D" uid="uid://c4q0tt8o1lguw" path="res://assets/images/character-sprites/amalie1_content.png" id="8_x7nv6"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m7syd"]
 texture = ExtResource("2_m7syd")
@@ -116,19 +120,76 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Button" type="Button" parent="MainMenu" unique_id=296872703]
+[node name="Buttons" type="Control" parent="MainMenu" unique_id=891516833]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="RhythmPlay" type="Button" parent="MainMenu/Buttons" unique_id=296872703]
 layout_mode = 0
-offset_left = 74.0
-offset_top = 72.0
-offset_right = 520.0
-offset_bottom = 226.0
+offset_left = 24.0
+offset_top = 473.0
+offset_right = 470.0
+offset_bottom = 570.0
 theme_override_fonts/font = ExtResource("2_c5f53")
+theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxTexture_m7syd")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_c5f53")
 theme_override_styles/hover = SubResource("StyleBoxTexture_wrvd8")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_xt4wc")
 theme_override_styles/focus = SubResource("StyleBoxTexture_x7nv6")
-text = "start tutorial or smth"
+text = "Settings"
+
+[node name="Story" type="Button" parent="MainMenu/Buttons" unique_id=1284576231]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 360.0
+offset_right = 470.0
+offset_bottom = 457.0
+theme_override_fonts/font = ExtResource("2_c5f53")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_m7syd")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_c5f53")
+theme_override_styles/hover = SubResource("StyleBoxTexture_wrvd8")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_xt4wc")
+theme_override_styles/focus = SubResource("StyleBoxTexture_x7nv6")
+disabled = true
+text = "Story (coming soon!)"
+
+[node name="Settings" type="Button" parent="MainMenu/Buttons" unique_id=2126423163]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 247.0
+offset_right = 470.0
+offset_bottom = 344.0
+theme_override_fonts/font = ExtResource("2_c5f53")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_m7syd")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_c5f53")
+theme_override_styles/hover = SubResource("StyleBoxTexture_wrvd8")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_xt4wc")
+theme_override_styles/focus = SubResource("StyleBoxTexture_x7nv6")
+text = "Rhythm Play"
+
+[node name="Donau" type="Sprite2D" parent="." unique_id=67503186]
+z_index = -100
+position = Vector2(640, 360)
+scale = Vector2(0.667, 0.667)
+texture = ExtResource("5_c5f53")
+
+[node name="TitleCard" type="Sprite2D" parent="Donau" unique_id=1685166492]
+position = Vector2(-576.0122, -350)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_xt4wc")
+
+[node name="Rosa" type="Sprite2D" parent="Donau" unique_id=2061834682]
+z_index = 1
+position = Vector2(225, 40)
+texture = ExtResource("7_br2bk")
+
+[node name="Amalie" type="Sprite2D" parent="Donau" unique_id=1915643589]
+position = Vector2(625, 40)
+texture = ExtResource("8_x7nv6")
 
 [node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=2068142093]
 layer = 50
@@ -147,3 +208,7 @@ texture = ExtResource("1_wwqub")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="TransitionLayer/Transition" unique_id=1769170878]
 libraries/ = SubResource("AnimationLibrary_lt075")
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=361705255]
+
+[node name="SoundEffectPlayer" type="AudioStreamPlayer" parent="." unique_id=1770499952]
