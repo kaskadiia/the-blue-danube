@@ -125,12 +125,12 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="RhythmPlay" type="Button" parent="MainMenu/Buttons" unique_id=296872703]
+[node name="RhythmPlay" type="Button" parent="MainMenu/Buttons" unique_id=2126423163]
 layout_mode = 0
 offset_left = 24.0
-offset_top = 473.0
+offset_top = 247.0
 offset_right = 470.0
-offset_bottom = 570.0
+offset_bottom = 344.0
 theme_override_fonts/font = ExtResource("2_c5f53")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxTexture_m7syd")
@@ -138,7 +138,7 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_c5f53")
 theme_override_styles/hover = SubResource("StyleBoxTexture_wrvd8")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_xt4wc")
 theme_override_styles/focus = SubResource("StyleBoxTexture_x7nv6")
-text = "Settings"
+text = "Rhythm Play"
 
 [node name="Story" type="Button" parent="MainMenu/Buttons" unique_id=1284576231]
 layout_mode = 0
@@ -156,12 +156,42 @@ theme_override_styles/focus = SubResource("StyleBoxTexture_x7nv6")
 disabled = true
 text = "Story (coming soon!)"
 
-[node name="Settings" type="Button" parent="MainMenu/Buttons" unique_id=2126423163]
+[node name="Settings" type="Button" parent="MainMenu/Buttons" unique_id=296872703]
 layout_mode = 0
 offset_left = 24.0
-offset_top = 247.0
+offset_top = 473.0
 offset_right = 470.0
-offset_bottom = 344.0
+offset_bottom = 570.0
+theme_override_fonts/font = ExtResource("2_c5f53")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_m7syd")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_c5f53")
+theme_override_styles/hover = SubResource("StyleBoxTexture_wrvd8")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_xt4wc")
+theme_override_styles/focus = SubResource("StyleBoxTexture_x7nv6")
+text = "Settings"
+
+[node name="Menus" type="Control" parent="MainMenu" unique_id=1908135355]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="RhythmPlay" type="ScrollContainer" parent="MainMenu/Menus" unique_id=1390925149]
+visible = false
+layout_mode = 0
+offset_left = 517.4861
+offset_top = 7.0
+offset_right = 1272.5139
+offset_bottom = 713.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu/Menus/RhythmPlay" unique_id=465248449]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="SongTemplate" type="Button" parent="MainMenu/Menus/RhythmPlay/VBoxContainer" unique_id=1461166294]
+visible = false
+layout_mode = 2
 theme_override_fonts/font = ExtResource("2_c5f53")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxTexture_m7syd")
@@ -170,6 +200,9 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_wrvd8")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_xt4wc")
 theme_override_styles/focus = SubResource("StyleBoxTexture_x7nv6")
 text = "Rhythm Play"
+
+[node name="MarginContainer" type="MarginContainer" parent="MainMenu/Menus/RhythmPlay/VBoxContainer" unique_id=1647451619]
+layout_mode = 2
 
 [node name="Donau" type="Sprite2D" parent="." unique_id=67503186]
 z_index = -100
