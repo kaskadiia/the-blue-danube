@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://k3dfquqpdiyf" path="res://assets/images/rhythm-elements/stage.png" id="3_dr1bv"]
 [ext_resource type="FontFile" uid="uid://b74uq2ryeiiek" path="res://assets/fonts/GreatVibes-Regular.ttf" id="3_gldgs"]
 [ext_resource type="Texture2D" uid="uid://5glbltq12xg" path="res://assets/images/rhythm-elements/stage_bg_standard.png" id="4_es4v5"]
+[ext_resource type="Texture2D" uid="uid://cehmwva830tgu" path="res://assets/images/character-sprites/rosa_piano.png" id="4_gldgs"]
 [ext_resource type="Texture2D" uid="uid://d05a6f5tmhc68" path="res://assets/images/ui/9_slice_board.png" id="5_es4v5"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_a1b2q"]
@@ -28,6 +29,28 @@ font_size = 40
 outline_size = 1
 shadow_size = 0
 shadow_color = Color(0.47788018, 0.47788012, 0.47788012, 0.6156863)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e2unh"]
+atlas = ExtResource("4_gldgs")
+region = Rect2(0, 0, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_14mql"]
+atlas = ExtResource("4_gldgs")
+region = Rect2(500, 0, 500, 500)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wr8yu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e2unh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_14mql")
+}],
+"loop": 1,
+"name": &"rosa_piano",
+"speed": 5.0
+}]
 
 [sub_resource type="LabelSettings" id="LabelSettings_e2unh"]
 font = ExtResource("3_gldgs")
@@ -186,6 +209,14 @@ patch_margin_left = 32
 patch_margin_top = 32
 patch_margin_right = 32
 patch_margin_bottom = 32
+
+[node name="CharacterRhythmSprite" type="AnimatedSprite2D" parent="." unique_id=345665651]
+position = Vector2(640, 419)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_wr8yu")
+animation = &"rosa_piano"
+frame = 1
+frame_progress = 0.3665285
 
 [node name="Stage" type="Sprite2D" parent="." unique_id=1150376781]
 z_index = -2

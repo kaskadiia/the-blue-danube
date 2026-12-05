@@ -9,6 +9,7 @@ signal game_concluded(scene, extraAction : Array,  data : Dictionary) #TODO: mor
 @onready var ResultsLayer : CanvasLayer = $ResultsLayer
 @onready var Results : Control = $ResultsLayer/GUI
 @onready var Canvas : CanvasModulate = $CanvasModulate
+@onready var CharacterRhythmSprite : AnimatedSprite2D = $CharacterRhythmSprite
 @export var MainGame : Node
 
 # Song Information
@@ -29,14 +30,14 @@ var timingWindows : Dictionary = {
 @export var hitSound : Resource
 @export var playerOffset : float
 @export var blankNote : Resource
-@export var character : String = "Random" # Default
+@export var character : String = "Rosa" # Default
 var charSprites : Dictionary = { # TODO: rhythm char sprite, add more end screen sprites depending on accuracy?
 	"Rosa" : {
-		"Rhythm" : "",
+		"Rhythm" : "rosa_piano",
 		"EndScreen" : "uid://du1lm6kk7m2rn"
 	},
 	"Amalie" : {
-		"Rhythm" : "",
+		"Rhythm" : "amalie_violin",
 		"EndScreen" : "uid://c4q0tt8o1lguw"
 	}
 }
@@ -83,9 +84,12 @@ func _ready() -> void:
 	else:
 		charDictKey = character
 	Results.find_child("Character").texture = load(charSprites[charDictKey]["EndScreen"])
+	CharacterRhythmSprite.animation = charSprites[charDictKey]["Rhythm"]
+	CharacterRhythmSprite.sprite_frames.set_animation_speed(charSprites[charDictKey]["Rhythm"], bpm/60)
 
 	await get_tree().create_timer(3).timeout
 	renderNotes()
+	CharacterRhythmSprite.play()
 	for i in beatsPerBar:
 		SoundEffectPlayer.play()
 		await get_tree().create_timer(60/bpm).timeout
