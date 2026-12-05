@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b347tqvg7nt48" path="res://assets/images/rhythm-elements/half_curtains.png" id="1_wwqub"]
 [ext_resource type="FontFile" uid="uid://bf2m5hagmfp3c" path="res://assets/fonts/Newsreader-VariableFont_opsz,wght.ttf" id="2_c5f53"]
 [ext_resource type="Texture2D" uid="uid://d05a6f5tmhc68" path="res://assets/images/ui/9_slice_board.png" id="2_m7syd"]
+[ext_resource type="Texture2D" uid="uid://ofopemxd22kl" path="res://assets/images/ui/9_slice_board_paper.png" id="4_br2bk"]
 [ext_resource type="Texture2D" uid="uid://cxbmootkgl8qo" path="res://assets/images/ui/donau.png" id="5_c5f53"]
 [ext_resource type="Texture2D" uid="uid://bnoew7e761sih" path="res://assets/images/ui/title_card.png" id="6_xt4wc"]
 [ext_resource type="Texture2D" uid="uid://du1lm6kk7m2rn" path="res://assets/images/character-sprites/rosa1_neutral.png" id="7_br2bk"]
@@ -58,6 +59,9 @@ texture_margin_left = 32.0
 texture_margin_top = 32.0
 texture_margin_right = 32.0
 texture_margin_bottom = 32.0
+
+[sub_resource type="Theme" id="Theme_06oy0"]
+PopupMenu/fonts/font = ExtResource("2_c5f53")
 
 [sub_resource type="Animation" id="Animation_lt075"]
 length = 0.001
@@ -179,10 +183,10 @@ offset_bottom = 40.0
 [node name="RhythmPlay" type="ScrollContainer" parent="MainMenu/Menus" unique_id=1390925149]
 visible = false
 layout_mode = 0
-offset_left = 517.4861
-offset_top = 7.0
-offset_right = 1272.5139
-offset_bottom = 713.0
+offset_left = 524.0
+offset_top = 8.0
+offset_right = 1274.0
+offset_bottom = 714.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MainMenu/Menus/RhythmPlay" unique_id=465248449]
 layout_mode = 2
@@ -203,6 +207,62 @@ text = "Rhythm Play"
 
 [node name="MarginContainer" type="MarginContainer" parent="MainMenu/Menus/RhythmPlay/VBoxContainer" unique_id=1647451619]
 layout_mode = 2
+
+[node name="Settings" type="NinePatchRect" parent="MainMenu/Menus" unique_id=1873605483]
+visible = false
+layout_mode = 0
+offset_left = 524.0
+offset_top = 8.0
+offset_right = 1274.0
+offset_bottom = 714.0
+texture = ExtResource("4_br2bk")
+region_rect = Rect2(0, 0, 256, 256)
+patch_margin_left = 32
+patch_margin_top = 32
+patch_margin_right = 32
+patch_margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu/Menus/Settings" unique_id=1081686345]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 718.0
+offset_bottom = 676.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MainMenu/Menus/Settings/VBoxContainer" unique_id=1409582535]
+layout_mode = 2
+
+[node name="AudioOffset" type="HSplitContainer" parent="MainMenu/Menus/Settings/VBoxContainer" unique_id=1258962928]
+layout_mode = 2
+dragging_enabled = false
+dragger_visibility = 2
+
+[node name="Setting" type="Label" parent="MainMenu/Menus/Settings/VBoxContainer/AudioOffset" unique_id=1066407980]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_c5f53")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_m7syd")
+theme_override_styles/focus = SubResource("StyleBoxTexture_x7nv6")
+text = "Audio Offset"
+horizontal_alignment = 1
+
+[node name="Options" type="LineEdit" parent="MainMenu/Menus/Settings/VBoxContainer/AudioOffset" unique_id=90425743]
+layout_mode = 2
+theme = SubResource("Theme_06oy0")
+theme_override_fonts/font = ExtResource("2_c5f53")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_m7syd")
+theme_override_styles/focus = SubResource("StyleBoxTexture_x7nv6")
+placeholder_text = "0.0"
+alignment = 1
+context_menu_enabled = false
+emoji_menu_enabled = false
+shortcut_keys_enabled = false
+middle_mouse_paste_enabled = false
+drag_and_drop_selection_enabled = false
+select_all_on_focus = true
 
 [node name="Donau" type="Sprite2D" parent="." unique_id=67503186]
 z_index = -100

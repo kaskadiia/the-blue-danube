@@ -9,6 +9,7 @@ signal game_concluded(scene, extraAction : Array,  data : Dictionary) #TODO: mor
 @onready var ResultsLayer : CanvasLayer = $ResultsLayer
 @onready var Results : Control = $ResultsLayer/GUI
 @onready var Canvas : CanvasModulate = $CanvasModulate
+@export var MainGame : Node
 
 # Song Information
 @export var chartPath : String = "res://src/charts/Slow Steps.json"
@@ -28,7 +29,7 @@ var timingWindows : Dictionary = {
 @export var hitSound : Resource
 @export var playerOffset : float
 @export var blankNote : Resource
-@export var character : String = "Rosa" # Default
+@export var character : String = "Random" # Default
 var charSprites : Dictionary = { # TODO: rhythm char sprite, add more end screen sprites depending on accuracy?
 	"Rosa" : {
 		"Rhythm" : "",
@@ -74,10 +75,14 @@ func _ready() -> void:
 	blankNote = load("uid://t0wg7ompi67p")
 	hitSound = load("uid://bhvhrk063r1h7")
 	SoundEffectPlayer.stream = hitSound
-	playerOffset = 0.3
-	judgementPos = PrimaryGUI.find_child("Judgement").position
+	playerOffset = MainGame.playerOffset
 	DriverLatency = AudioServer.get_output_latency()
-	Results.find_child("Character").texture = load(charSprites[character]["EndScreen"])
+	var charDictKey : String = ""
+	if character == "Random":
+		charDictKey = charSprites.keys().pick_random()
+	else:
+		charDictKey = character
+	Results.find_child("Character").texture = load(charSprites[charDictKey]["EndScreen"])
 
 	await get_tree().create_timer(3).timeout
 	renderNotes()
@@ -175,8 +180,9 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_pressed("right_hit"):
 		judge.call("right")
 
-var judgementPos : Vector2
-var tween : Tween
+var judgementTween : Tween
+var comboTween : Tween
+var scoreTween : Tween
 func checkJudgement(judgement : String) -> void:
 	noteCounters[judgement] += 1
 
@@ -184,7 +190,7 @@ func checkJudgement(judgement : String) -> void:
 	var Score : Label = PrimaryGUI.find_child("Score")
 	var Judgement : Label = PrimaryGUI.find_child("Judgement")
 	Judgement.text = judgement
-	Judgement.position = judgementPos
+	Judgement.position = Vector2(440.0,140.0)
 	if judgement != "Misstep...":
 		Judgement.modulate = Color(timingWindows[judgement]["Color"])
 	else:
@@ -192,16 +198,16 @@ func checkJudgement(judgement : String) -> void:
 	Judgement.modulate.a = 1.0
 
 	# Judgement tween
-	if tween:
-		tween.kill()
-	tween = create_tween()
-	tween.tween_property(Judgement, "position", Vector2(Judgement.position.x, Judgement.position.y - 5.0), 0.5)\
+	if judgementTween:
+		judgementTween.kill()
+	judgementTween = create_tween()
+	judgementTween.tween_property(Judgement, "position", Vector2(Judgement.position.x, Judgement.position.y - 5.0), 0.5)\
 		.set_trans(Tween.TRANS_CUBIC)\
 		.set_ease(Tween.EASE_OUT)
-	tween.finished.connect(func():
-		tween.stop()
-		tween.tween_property(Judgement, "modulate:a", 0.0, 1)
-		tween.play()
+	judgementTween.finished.connect(func():
+		judgementTween.stop()
+		judgementTween.tween_property(Judgement, "modulate:a", 0.0, 1)
+		judgementTween.play()
 	)
 
 	# GUI texts
@@ -213,9 +219,15 @@ func checkJudgement(judgement : String) -> void:
 	if combo >= highCombo:
 		highCombo = combo
 	Combo.scale = Vector2(1.1,1.1)
-	create_tween().tween_property(Combo, "scale", Vector2(1.0,1.0), 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	Score.position.y -= 2.0
-	create_tween().tween_property(Score,  "position:y", Score.position.y + 2.0, 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	if comboTween:
+		comboTween.kill()
+	comboTween = create_tween()
+	comboTween.tween_property(Combo, "scale", Vector2(1.0,1.0), 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	Score.position.y = 524.0
+	if scoreTween:
+		scoreTween.kill()
+	scoreTween = create_tween()
+	scoreTween.tween_property(Score,  "position:y", Score.position.y + 2.0, 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 	if maxScore != 0:
 		var accCalculation : float = (float(score) / maxScore) * 100

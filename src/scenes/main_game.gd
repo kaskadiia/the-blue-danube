@@ -9,18 +9,32 @@ extends Node
 
 @export var rhythmGameNode : Node2D
 
+# Settings
+@export var noteSkin : String = "res://assets/images/notes/quarter_note.png"
+@export var noteSound : String = "res://assets/sfx/drumstick.ogg"
+@export var playerOffset : float = 0.0
+@export var character : String = "random"
+
+var currentlyVisibleMenu
 func _ready() -> void:
 	# Menu Setup
 	for button : Button in Buttons.get_children():
 		match button.name:
 			"RhythmPlay":
 				button.pressed.connect(func():
-					Menus.find_child("RhythmPlay").visible = not Menus.find_child("RhythmPlay").visible)
+					if currentlyVisibleMenu and currentlyVisibleMenu != Menus.find_child("RhythmPlay"):
+						currentlyVisibleMenu.hide()
+					currentlyVisibleMenu = Menus.find_child("RhythmPlay")
+					currentlyVisibleMenu.visible = !currentlyVisibleMenu.visible)
 			"Story":
 				pass
 			"Settings":
 				button.pressed.connect(func():
-					print('setting'))
+					if currentlyVisibleMenu and currentlyVisibleMenu != Menus.find_child("Settings"):
+						currentlyVisibleMenu.hide()
+					currentlyVisibleMenu = Menus.find_child("Settings")
+					currentlyVisibleMenu.visible = !currentlyVisibleMenu.visible)
+
 	# Rhythm Play Song Setup
 	for chart in DirAccess.get_files_at("res://src/charts/"):
 		var data = _loadJSON("res://src/charts/".path_join(chart))
@@ -35,6 +49,18 @@ func _ready() -> void:
 				sceneTransition(load("uid://bplt7nhtf4opx"), ["toggleMainMenu"]))
 			rhythmPlayMenuContainer.add_child(songButtonClone)
 			songButtonClone.show()
+
+	# Settings Setup
+	for setting in Menus.find_child("Settings").find_child("VBoxContainer").get_children():
+		if setting.is_class("HSplitContainer"):
+			match setting.name:
+				"AudioOffset":
+					var settingsOption : LineEdit = setting.find_child("Options")
+					settingsOption.text_submitted.connect(func(newText : String):
+						if newText.is_valid_float():
+							playerOffset = float(settingsOption.text)
+						else:
+							settingsOption.text = "Not a valid number!")
 
 func _process(_delta: float) -> void:
 	pass
@@ -57,11 +83,16 @@ func sceneTransition(scene, extraAction : Array, data : Dictionary = {}):
 	await get_tree().create_timer(0.5).timeout
 	if scene is PackedScene:
 		var newScene = scene.instantiate()
-		add_child(newScene)
+
+		# Export Vars
+		if "MainGame" in newScene:
+			newScene.MainGame = self
 
 		# Signals
 		if newScene.has_signal("game_concluded"):
 			newScene.game_concluded.connect(sceneTransition)
+
+		add_child(newScene)
 
 	SceneTransitionAnim.play_backwards("curtains-close")
 
