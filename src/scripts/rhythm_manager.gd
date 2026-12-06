@@ -128,9 +128,16 @@ func _ready() -> void:
 		await get_tree().create_timer(3).timeout
 
 		Results.show()
+		SoundEffectPlayer.stream = load("uid://ci0bt4rx2jfpu")
+		SoundEffectPlayer.process_mode = Node.PROCESS_MODE_ALWAYS
+		SoundEffectPlayer.play()
+
 		Canvas.color = Color(0.184, 0.184, 0.184, 1.0)
 		Results.position.y += 20
-		create_tween().tween_property(Results, "position:y", Results.position.y - 20, 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		var resultsTween = create_tween()
+		resultsTween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		resultsTween.tween_property(Results, "position:y", Results.position.y - 20, 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
 		self.process_mode = Node.PROCESS_MODE_DISABLED
 		ResultsLayer.process_mode = Node.PROCESS_MODE_ALWAYS
 
