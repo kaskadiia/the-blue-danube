@@ -11,6 +11,8 @@ signal game_concluded(scene, extraAction : Array,  data : Dictionary) #TODO: mor
 @onready var Results : Control = $ResultsLayer/GUI
 @onready var Canvas : CanvasModulate = $CanvasModulate
 @onready var CharacterRhythmSprite : AnimatedSprite2D = $CharacterRhythmSprite
+@onready var PauseLayer : CanvasLayer = $PauseLayer
+@onready var PauseMenu : Control = $PauseLayer/PauseMenu
 @export var MainGame : Node
 
 # Song Information
@@ -167,6 +169,25 @@ func _loadJSON(path : String) -> void:
 		beatsPerBar = jsonData["beatsPerBar"]
 		songOffset = jsonData["songOffset"]
 		CHART = jsonData["notes"]
+
+func pauseGame() -> void:
+	PauseMenu.show()
+	Canvas.color = Color(0.184, 0.184, 0.184, 1.0)
+	get_tree().paused = true
+
+	for button : Button in PauseMenu.find_child("Menu").get_children():
+		button.pressed.connect(func():
+			match button.name:
+				"Resume":
+					Canvas.color = Color(1.0, 1.0, 1.0, 1.0)
+					get_tree().paused = false
+					PauseMenu.hide()
+				"Exit":
+					self.process_mode = Node.PROCESS_MODE_DISABLED
+					get_tree().paused = false
+					game_concluded.emit(null, ["freeSelf", "toggleMainMenu"], {"selfNode" : self})
+			, CONNECT_ONE_SHOT)
+
 #endregion
 
 #region Input Logic
@@ -209,6 +230,9 @@ func _input(event: InputEvent) -> void:
 		judge.call("left")
 	elif event.is_action_pressed("right_hit"):
 		judge.call("right")
+	elif event.is_action_pressed("pause"):
+		if Conductor.playing:
+			pauseGame()
 
 var judgementTween : Tween
 var comboTween : Tween
@@ -300,6 +324,8 @@ func renderNotes() -> void:
 
 		# Rendering notes
 		var totalNotes : float = beatsPerBar / shortestNoteInterval
+		if totalNotes == 1.0:
+			totalNotes = beatsPerBar
 		var lengthOfScreen = get_viewport_rect().size.x
 		var spacing = lengthOfScreen / (totalNotes + 1)
 		for i in totalNotes:

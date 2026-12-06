@@ -499,3 +499,52 @@ offset_right = 957.0
 offset_bottom = 660.0
 scale = Vector2(0.7, 0.7)
 stretch_mode = 3
+
+[node name="PauseLayer" type="CanvasLayer" parent="." unique_id=327495765]
+process_mode = 2
+
+[node name="PauseMenu" type="Control" parent="PauseLayer" unique_id=1127229228]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Menu" type="VBoxContainer" parent="PauseLayer/PauseMenu" unique_id=1732330629]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -90.0
+offset_right = 180.0
+offset_bottom = 90.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Resume" type="Button" parent="PauseLayer/PauseMenu/Menu" unique_id=586310873]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_wr8yu")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxTexture_2x5dm")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_wr8yu")
+theme_override_styles/hover = SubResource("StyleBoxTexture_gldgs")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_e2unh")
+theme_override_styles/focus = SubResource("StyleBoxTexture_14mql")
+text = "Resume
+"
+
+[node name="Exit" type="Button" parent="PauseLayer/PauseMenu/Menu" unique_id=1173025858]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_wr8yu")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxTexture_2x5dm")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_wr8yu")
+theme_override_styles/hover = SubResource("StyleBoxTexture_gldgs")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_e2unh")
+theme_override_styles/focus = SubResource("StyleBoxTexture_14mql")
+text = "Exit"
