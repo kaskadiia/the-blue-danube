@@ -5,6 +5,7 @@
 [ext_resource type="FontFile" uid="uid://bf2m5hagmfp3c" path="res://assets/fonts/Newsreader-VariableFont_opsz,wght.ttf" id="2_wr8yu"]
 [ext_resource type="Texture2D" uid="uid://k3dfquqpdiyf" path="res://assets/images/rhythm-elements/stage.png" id="3_dr1bv"]
 [ext_resource type="FontFile" uid="uid://b74uq2ryeiiek" path="res://assets/fonts/GreatVibes-Regular.ttf" id="3_gldgs"]
+[ext_resource type="Texture2D" uid="uid://t0wg7ompi67p" path="res://assets/images/notes/quarter_note.png" id="4_e2unh"]
 [ext_resource type="Texture2D" uid="uid://5glbltq12xg" path="res://assets/images/rhythm-elements/stage_bg_standard.png" id="4_es4v5"]
 [ext_resource type="Texture2D" uid="uid://cehmwva830tgu" path="res://assets/images/character-sprites/rosa_piano.png" id="4_gldgs"]
 [ext_resource type="Texture2D" uid="uid://d05a6f5tmhc68" path="res://assets/images/ui/9_slice_board.png" id="5_es4v5"]
@@ -29,6 +30,18 @@ font_size = 40
 outline_size = 1
 shadow_size = 0
 shadow_color = Color(0.47788018, 0.47788012, 0.47788012, 0.6156863)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7j1qb"]
+font = ExtResource("2_wr8yu")
+font_size = 48
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.50980395)
+
+[sub_resource type="LabelSettings" id="LabelSettings_batu7"]
+font = ExtResource("2_wr8yu")
+font_size = 24
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.50980395)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e2unh"]
 atlas = ExtResource("4_gldgs")
@@ -57,12 +70,6 @@ font = ExtResource("3_gldgs")
 font_size = 64
 outline_size = 1
 shadow_size = 4
-shadow_color = Color(0, 0, 0, 0.50980395)
-
-[sub_resource type="LabelSettings" id="LabelSettings_batu7"]
-font = ExtResource("2_wr8yu")
-font_size = 24
-shadow_size = 2
 shadow_color = Color(0, 0, 0, 0.50980395)
 
 [sub_resource type="LabelSettings" id="LabelSettings_bai2n"]
@@ -197,6 +204,104 @@ offset_right = 311.0
 offset_bottom = 568.0
 text = "0"
 label_settings = SubResource("LabelSettings_wr8yu")
+vertical_alignment = 1
+
+[node name="Hints" type="Control" parent="GUI" unique_id=1157366416]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NextMeasure" type="Label" parent="GUI/Hints" unique_id=998533283]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -122.0
+offset_right = 200.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Next Measure"
+label_settings = SubResource("LabelSettings_7j1qb")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Keybinds" type="HBoxContainer" parent="GUI/Hints" unique_id=33698726]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -450.0
+offset_top = 200.0
+offset_right = 450.0
+offset_bottom = 250.0
+grow_horizontal = 2
+alignment = 1
+
+[node name="All" type="HBoxContainer" parent="GUI/Hints/Keybinds" unique_id=891968017]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="GUI/Hints/Keybinds/All" unique_id=1068454245]
+layout_mode = 2
+texture = ExtResource("4_e2unh")
+expand_mode = 3
+
+[node name="Binds" type="Label" parent="GUI/Hints/Keybinds/All" unique_id=980303624]
+layout_mode = 2
+text = "[Z] [X] [,<] [.>]"
+label_settings = SubResource("LabelSettings_batu7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Left" type="HBoxContainer" parent="GUI/Hints/Keybinds" unique_id=352651255]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="GUI/Hints/Keybinds/Left" unique_id=857340306]
+layout_mode = 2
+texture = ExtResource("4_e2unh")
+expand_mode = 3
+
+[node name="Binds" type="Label" parent="GUI/Hints/Keybinds/Left" unique_id=1449164286]
+layout_mode = 2
+text = "[Z] [X]"
+label_settings = SubResource("LabelSettings_batu7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Right" type="HBoxContainer" parent="GUI/Hints/Keybinds" unique_id=1124164595]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="GUI/Hints/Keybinds/Right" unique_id=1837869680]
+layout_mode = 2
+texture = ExtResource("4_e2unh")
+expand_mode = 3
+
+[node name="Binds" type="Label" parent="GUI/Hints/Keybinds/Right" unique_id=1707273436]
+layout_mode = 2
+text = "[,<] [.>]"
+label_settings = SubResource("LabelSettings_batu7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="None" type="HBoxContainer" parent="GUI/Hints/Keybinds" unique_id=712055047]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="GUI/Hints/Keybinds/None" unique_id=340143552]
+layout_mode = 2
+texture = ExtResource("4_e2unh")
+expand_mode = 3
+
+[node name="Binds" type="Label" parent="GUI/Hints/Keybinds/None" unique_id=176248426]
+layout_mode = 2
+text = "None"
+label_settings = SubResource("LabelSettings_batu7")
+horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="NoteBoard" type="NinePatchRect" parent="." unique_id=609080673]

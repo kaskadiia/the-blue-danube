@@ -6,6 +6,7 @@ signal game_concluded(scene, extraAction : Array,  data : Dictionary) #TODO: mor
 @onready var Conductor : AudioStreamPlayer = $Conductor
 @onready var SoundEffectPlayer : AudioStreamPlayer = $SoundEffectPlayer
 @onready var PrimaryGUI : Control = $GUI
+@onready var Hints : Control = $GUI/Hints
 @onready var ResultsLayer : CanvasLayer = $ResultsLayer
 @onready var Results : Control = $ResultsLayer/GUI
 @onready var Canvas : CanvasModulate = $CanvasModulate
@@ -71,6 +72,7 @@ func _ready() -> void:
 			maxScore += timingWindows["Wonderful!"]["Score"] * (1 + clamp((0.01 * (maxCombo - 1)), 0, 1))
 
 	# TODO: Some of ones below should be set from settings in the future!!
+		# Hints, note color, skin, hit sound, keybinds, etc.
 	# Loading song info and settings
 	Conductor.stream = song
 	blankNote = load("uid://t0wg7ompi67p")
@@ -78,6 +80,7 @@ func _ready() -> void:
 	SoundEffectPlayer.stream = hitSound
 	playerOffset = MainGame.playerOffset
 	DriverLatency = AudioServer.get_output_latency()
+
 	var charDictKey : String = ""
 	if character == "Random":
 		charDictKey = charSprites.keys().pick_random()
@@ -87,9 +90,19 @@ func _ready() -> void:
 	CharacterRhythmSprite.animation = charSprites[charDictKey]["Rhythm"]
 	CharacterRhythmSprite.sprite_frames.set_animation_speed(charSprites[charDictKey]["Rhythm"], bpm/60)
 
+	for hint : HBoxContainer in Hints.find_child("Keybinds").get_children():
+		match hint.name:
+			"Left":
+				hint.find_child("TextureRect").modulate = Color(0.821, 0.41, 0.605)
+			"Right":
+				hint.find_child("TextureRect").modulate = Color(0.481, 0.5, 0.872)
+			"None":
+				hint.find_child("TextureRect").modulate = Color(0.057, 0.091, 0.132)
+
 	await get_tree().create_timer(3).timeout
 	renderNotes()
 	CharacterRhythmSprite.play()
+	create_tween().tween_property(Hints, "modulate:a", 0.0, (60/bpm)*beatsPerBar)
 	for i in beatsPerBar:
 		SoundEffectPlayer.play()
 		await get_tree().create_timer(60/bpm).timeout
