@@ -22,8 +22,8 @@ var bpm : float
 var beatsPerBar : float
 var songOffset : float
 var timingWindows : Dictionary = {
-	"Wonderful!" : {"Timing" : 0.05, "Score" : 150, "Color" : "c3a0ee"},
-	"Great!" : {"Timing" : 0.1, "Score" : 100, "Color" : "7dcb89"},
+	"Wonderful!" : {"Timing" : 0.05, "Score" : 100, "Color" : "c3a0ee"},
+	"Great!" : {"Timing" : 0.1, "Score" : 80, "Color" : "7dcb89"},
 	"Okay..." : {"Timing" : 0.15, "Score" : 50, "Color" : "fbd38d"},
 }
 

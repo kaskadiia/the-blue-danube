@@ -19,6 +19,8 @@ config/icon="res://icon.svg"
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
+window/size/resizable=false
+window/size/maximize_disabled=true
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
@@ -31,6 +33,7 @@ enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 folder_colors={
 "res://assets/": "red",
 "res://assets/images/": "orange",
+"res://builds/": "blue",
 "res://src/": "purple",
 "res://src/charts/": "yellow",
 "res://src/scenes/": "teal",
