@@ -46,7 +46,7 @@ func _ready() -> void:
 			songButtonClone.text = data["songName"] + " // " + data["artistName"]
 			songButtonClone.pressed.connect(func():
 				MainMenu.process_mode = Node.PROCESS_MODE_DISABLED
-				sceneTransition(load("uid://bplt7nhtf4opx"), ["toggleMainMenu"]))
+				sceneTransition(load("uid://bplt7nhtf4opx"), ["toggleMainMenu"], {"songPath" : "res://src/charts/".path_join(chart)}))
 			rhythmPlayMenuContainer.add_child(songButtonClone)
 			songButtonClone.show()
 
@@ -87,6 +87,8 @@ func sceneTransition(scene, extraAction : Array, data : Dictionary = {}):
 		# Export Vars
 		if "MainGame" in newScene:
 			newScene.MainGame = self
+		if "chartPath" in newScene:
+			newScene.chartPath = data["songPath"]
 
 		# Signals
 		if newScene.has_signal("game_concluded"):

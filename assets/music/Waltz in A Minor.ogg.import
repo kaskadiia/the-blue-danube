@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b6w6s2pkykrkc"
+path="res://.godot/imported/Waltz in A Minor.ogg-a7dba99b89ca8351683345cfdb95a1a4.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/music/Waltz in A Minor.ogg"
+dest_files=["res://.godot/imported/Waltz in A Minor.ogg-a7dba99b89ca8351683345cfdb95a1a4.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

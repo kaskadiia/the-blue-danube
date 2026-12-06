@@ -13,7 +13,7 @@ signal game_concluded(scene, extraAction : Array,  data : Dictionary) #TODO: mor
 @export var MainGame : Node
 
 # Song Information
-@export var chartPath : String = "res://src/charts/Slow Steps.json"
+@export var chartPath : String = ""
 var songName : String
 var artistName : String
 var song : Resource
@@ -74,7 +74,7 @@ func _ready() -> void:
 	# Loading song info and settings
 	Conductor.stream = song
 	blankNote = load("uid://t0wg7ompi67p")
-	hitSound = load("uid://bhvhrk063r1h7")
+	hitSound = load("uid://6gqkvfmwsuvr")
 	SoundEffectPlayer.stream = hitSound
 	playerOffset = MainGame.playerOffset
 	DriverLatency = AudioServer.get_output_latency()
@@ -165,7 +165,7 @@ func _process(_delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	var judge : Callable = func(side : String) -> void:
-		#SoundEffectPlayer.play()
+		#SoundEffectPlayer.play() man why is it delayed
 		for judgement in timingWindows:
 			if abs(nextTimestamp - timestamp) <= timingWindows[judgement]["Timing"]:
 				if (not CHART.is_empty()) and (side == CHART[0]["Side"] or CHART[0]["Side"] == "any"):
