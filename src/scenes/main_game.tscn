@@ -209,6 +209,7 @@ text = "Rhythm Play"
 layout_mode = 2
 
 [node name="Settings" type="NinePatchRect" parent="MainMenu/Menus" unique_id=1873605483]
+visible = false
 layout_mode = 0
 offset_left = 524.0
 offset_top = 8.0
