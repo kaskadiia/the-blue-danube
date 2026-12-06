@@ -76,7 +76,7 @@ func _ready() -> void:
 	# Loading song info and settings
 	Conductor.stream = song
 	blankNote = load("uid://t0wg7ompi67p")
-	hitSound = load("uid://6gqkvfmwsuvr")
+	hitSound = load("uid://xawmpa4byh1x")
 	SoundEffectPlayer.stream = hitSound
 	playerOffset = MainGame.playerOffset
 	DriverLatency = AudioServer.get_output_latency()
@@ -103,20 +103,34 @@ func _ready() -> void:
 	renderNotes()
 	CharacterRhythmSprite.play()
 	create_tween().tween_property(Hints, "modulate:a", 0.0, (60/bpm)*beatsPerBar)
-	for i in beatsPerBar:
+	for i : int in beatsPerBar*2:
+		var Combo = PrimaryGUI.find_child("Combo")
+		Combo.text = str(6 - i)
+		Combo.scale = Vector2(1.1,1.1)
+		if comboTween:
+			comboTween.kill()
+		comboTween = create_tween()
+		comboTween.tween_property(Combo, "scale", Vector2(1.0,1.0), 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+		if i % int(beatsPerBar) == 0:
+			SoundEffectPlayer.volume_db += 5.0
+		else:
+			SoundEffectPlayer.volume_db = -12.0
 		SoundEffectPlayer.play()
 		await get_tree().create_timer(60/bpm).timeout
-
+	PrimaryGUI.find_child("Combo").text = "0"
 	Conductor.play()
 
 	# SONG COMPLETION
 	Conductor.finished.connect(func():
 		await get_tree().create_timer(3).timeout
-		self.process_mode = Node.PROCESS_MODE_DISABLED
-		Results.process_mode = Node.PROCESS_MODE_ALWAYS
-		Results.show()
 
+		Results.show()
 		Canvas.color = Color(0.184, 0.184, 0.184, 1.0)
+		Results.position.y += 20
+		create_tween().tween_property(Results, "position:y", Results.position.y - 20, 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		self.process_mode = Node.PROCESS_MODE_DISABLED
+		ResultsLayer.process_mode = Node.PROCESS_MODE_ALWAYS
 
 		var InfoBoard : NinePatchRect = Results.find_child("InfoBoard")
 		InfoBoard.find_child("SongTitle").text = songName
@@ -178,7 +192,6 @@ func _process(_delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	var judge : Callable = func(side : String) -> void:
-		#SoundEffectPlayer.play() man why is it delayed
 		for judgement in timingWindows:
 			if abs(nextTimestamp - timestamp) <= timingWindows[judgement]["Timing"]:
 				if (not CHART.is_empty()) and (side == CHART[0]["Side"] or CHART[0]["Side"] == "any"):
@@ -201,8 +214,6 @@ var judgementTween : Tween
 var comboTween : Tween
 var scoreTween : Tween
 func checkJudgement(judgement : String) -> void:
-	noteCounters[judgement] += 1
-
 	var Combo : Label = PrimaryGUI.find_child("Combo")
 	var Score : Label = PrimaryGUI.find_child("Score")
 	var Judgement : Label = PrimaryGUI.find_child("Judgement")
@@ -228,6 +239,7 @@ func checkJudgement(judgement : String) -> void:
 	)
 
 	# GUI texts
+	noteCounters[judgement] += 1
 	if ["Okay...","Misstep..."].find(judgement) == -1:
 		combo += 1
 		score += roundi(timingWindows[judgement]["Score"] * (1 + clamp((0.01 * (combo - 1)), 0, 1)))
