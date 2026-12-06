@@ -15,6 +15,10 @@ run/main_scene="uid://tqhr486cqjpr"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[audio]
+
+driver/output_latency.web=15
+
 [display]
 
 window/size/viewport_width=1280
