@@ -10,10 +10,14 @@ extends Node
 @export var rhythmGameNode : Node2D
 
 # Settings
-@export var noteSkin : String = "res://assets/images/notes/quarter_note.png"
-@export var noteSound : String = "res://assets/sfx/drumstick.ogg"
-@export var playerOffset : float = 0.0
-@export var character : String = "random"
+@export var Settings : Dictionary = {
+	"Note Skin" : "res://assets/images/notes/quarter_note.png",
+	"Note Sound" : "res://assets/sfx/hi-hat.ogg",
+	"Player Offset" : 0.0,
+	"Character" : "random",
+	"Music Volume" : 0.75,
+	"SFX Volume" : 0.25
+}
 
 var currentlyVisibleMenu
 func _ready() -> void:
@@ -56,11 +60,42 @@ func _ready() -> void:
 			match setting.name:
 				"AudioOffset":
 					var settingsOption : LineEdit = setting.find_child("Options")
-					settingsOption.text_submitted.connect(func(newText : String):
-						if newText.is_valid_float():
-							playerOffset = float(settingsOption.text)
+					var readText := func(newText : String = ""):
+						var text = settingsOption.text
+						if newText != "":
+							text = newText
+						if text.is_valid_float():
+							Settings["Player Offset"] = float(settingsOption.text)
 						else:
-							settingsOption.text = "Not a valid number!")
+							settingsOption.text = "Not a valid number! (float in seconds!)"
+					settingsOption.text_submitted.connect(readText)
+					settingsOption.focus_exited.connect(readText)
+				"MusicVolume":
+					var settingsOption : LineEdit = setting.find_child("Options")
+					var readText := func(newText : String = ""):
+						var text = settingsOption.text
+						if newText != "":
+							text = newText
+						if text.is_valid_float() and (float(text) >= 0 and float(text) <= 100):
+							Settings["Music Volume"] = roundf(float(settingsOption.text)) / 100.0
+							settingsOption.text = str(int(roundf(float(settingsOption.text))))
+						else:
+							settingsOption.text = "Not a valid number! (0-100)"
+					settingsOption.text_submitted.connect(readText)
+					settingsOption.focus_exited.connect(readText)
+				"SFXVolume":
+					var settingsOption : LineEdit = setting.find_child("Options")
+					var readText := func(newText : String = ""):
+						var text = settingsOption.text
+						if newText != "":
+							text = newText
+						if text.is_valid_float() and (float(text) >= 0 and float(text) <= 100):
+							Settings["SFX Volume"] = roundf(float(settingsOption.text)) / 100.0
+							settingsOption.text = str(int(roundf(float(settingsOption.text))))
+						else:
+							settingsOption.text = "Not a valid number! (0-100)"
+					settingsOption.text_submitted.connect(readText)
+					settingsOption.focus_exited.connect(readText)
 
 func _process(_delta: float) -> void:
 	pass

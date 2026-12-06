@@ -209,7 +209,6 @@ text = "Rhythm Play"
 layout_mode = 2
 
 [node name="Settings" type="NinePatchRect" parent="MainMenu/Menus" unique_id=1873605483]
-visible = false
 layout_mode = 0
 offset_left = 524.0
 offset_top = 8.0
@@ -230,9 +229,6 @@ offset_right = 718.0
 offset_bottom = 676.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
-
-[node name="MarginContainer" type="MarginContainer" parent="MainMenu/Menus/Settings/VBoxContainer" unique_id=1409582535]
-layout_mode = 2
 
 [node name="AudioOffset" type="HSplitContainer" parent="MainMenu/Menus/Settings/VBoxContainer" unique_id=1258962928]
 layout_mode = 2
@@ -256,6 +252,66 @@ theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxTexture_m7syd")
 theme_override_styles/focus = SubResource("StyleBoxTexture_x7nv6")
 placeholder_text = "0.0"
+alignment = 1
+context_menu_enabled = false
+emoji_menu_enabled = false
+shortcut_keys_enabled = false
+middle_mouse_paste_enabled = false
+drag_and_drop_selection_enabled = false
+select_all_on_focus = true
+
+[node name="MusicVolume" type="HSplitContainer" parent="MainMenu/Menus/Settings/VBoxContainer" unique_id=105554900]
+layout_mode = 2
+dragging_enabled = false
+dragger_visibility = 2
+
+[node name="Setting" type="Label" parent="MainMenu/Menus/Settings/VBoxContainer/MusicVolume" unique_id=1995468083]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_c5f53")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_m7syd")
+theme_override_styles/focus = SubResource("StyleBoxTexture_x7nv6")
+text = "Music Volume"
+horizontal_alignment = 1
+
+[node name="Options" type="LineEdit" parent="MainMenu/Menus/Settings/VBoxContainer/MusicVolume" unique_id=1711344921]
+layout_mode = 2
+theme = SubResource("Theme_06oy0")
+theme_override_fonts/font = ExtResource("2_c5f53")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_m7syd")
+theme_override_styles/focus = SubResource("StyleBoxTexture_x7nv6")
+placeholder_text = "75"
+alignment = 1
+context_menu_enabled = false
+emoji_menu_enabled = false
+shortcut_keys_enabled = false
+middle_mouse_paste_enabled = false
+drag_and_drop_selection_enabled = false
+select_all_on_focus = true
+
+[node name="SFXVolume" type="HSplitContainer" parent="MainMenu/Menus/Settings/VBoxContainer" unique_id=350636090]
+layout_mode = 2
+dragging_enabled = false
+dragger_visibility = 2
+
+[node name="Setting" type="Label" parent="MainMenu/Menus/Settings/VBoxContainer/SFXVolume" unique_id=528897248]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_c5f53")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_m7syd")
+theme_override_styles/focus = SubResource("StyleBoxTexture_x7nv6")
+text = "SFX Volume"
+horizontal_alignment = 1
+
+[node name="Options" type="LineEdit" parent="MainMenu/Menus/Settings/VBoxContainer/SFXVolume" unique_id=1699587626]
+layout_mode = 2
+theme = SubResource("Theme_06oy0")
+theme_override_fonts/font = ExtResource("2_c5f53")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_m7syd")
+theme_override_styles/focus = SubResource("StyleBoxTexture_x7nv6")
+placeholder_text = "25"
 alignment = 1
 context_menu_enabled = false
 emoji_menu_enabled = false

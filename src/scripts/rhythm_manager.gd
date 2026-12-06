@@ -77,10 +77,12 @@ func _ready() -> void:
 		# Hints, note color, skin, hit sound, keybinds, etc.
 	# Loading song info and settings
 	Conductor.stream = song
+	Conductor.volume_linear = MainGame.Settings["Music Volume"]
+	SoundEffectPlayer.volume_linear = MainGame.Settings["SFX Volume"]
 	blankNote = load("uid://t0wg7ompi67p")
 	hitSound = load("uid://xawmpa4byh1x")
 	SoundEffectPlayer.stream = hitSound
-	playerOffset = MainGame.playerOffset
+	playerOffset = MainGame.Settings["Player Offset"]
 	DriverLatency = AudioServer.get_output_latency()
 
 	var charDictKey : String = ""
@@ -115,9 +117,9 @@ func _ready() -> void:
 		comboTween.tween_property(Combo, "scale", Vector2(1.0,1.0), 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 		if i % int(beatsPerBar) == 0:
-			SoundEffectPlayer.volume_db += 5.0
+			SoundEffectPlayer.volume_linear += 0.1
 		else:
-			SoundEffectPlayer.volume_db = -12.0
+			SoundEffectPlayer.volume_linear = MainGame.Settings["SFX Volume"]
 		SoundEffectPlayer.play()
 		await get_tree().create_timer(60/bpm).timeout
 	PrimaryGUI.find_child("Combo").text = "0"
