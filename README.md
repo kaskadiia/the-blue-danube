@@ -23,3 +23,5 @@ Two women, who have lived in Vienna all their lives, have sought perfection inde
 All code, story, and art is done by Kadia.
 
 Fonts are taken from Google Fonts, specifically Great Vibes for titles and headers, and Newsreader for other text.
+
+All music that is used or will be used in the development of this game will either be self compositions or classical compositions in the public domain.
