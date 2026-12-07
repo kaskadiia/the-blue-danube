@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bgjb26uhugodo"
+path="res://.godot/imported/30-Second Waltz.ogg-e412b2e6a513a9dc99b8084d5451aa37.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/music/30-Second Waltz.ogg"
+dest_files=["res://.godot/imported/30-Second Waltz.ogg-e412b2e6a513a9dc99b8084d5451aa37.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

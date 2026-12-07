@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bm2gjo6hyme6e"
+path="res://.godot/imported/30-Second Offbeats.ogg-ac3f209585c4bbffc1d4bc35d142e9fc.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/music/30-Second Offbeats.ogg"
+dest_files=["res://.godot/imported/30-Second Offbeats.ogg-ac3f209585c4bbffc1d4bc35d142e9fc.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
