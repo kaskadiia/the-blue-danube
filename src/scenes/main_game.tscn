@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://bnoew7e761sih" path="res://assets/images/ui/title_card.png" id="6_xt4wc"]
 [ext_resource type="Texture2D" uid="uid://du1lm6kk7m2rn" path="res://assets/images/character-sprites/rosa1_neutral.png" id="7_br2bk"]
 [ext_resource type="Texture2D" uid="uid://c4q0tt8o1lguw" path="res://assets/images/character-sprites/amalie1_content.png" id="8_x7nv6"]
+[ext_resource type="AudioStream" uid="uid://s0hvwduhy0ge" path="res://assets/music/30-Second Waltz Looped.ogg" id="10_x7nv6"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m7syd"]
 texture = ExtResource("2_m7syd")
@@ -360,5 +361,8 @@ texture = ExtResource("1_wwqub")
 libraries/ = SubResource("AnimationLibrary_lt075")
 
 [node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=361705255]
+stream = ExtResource("10_x7nv6")
+playback_type = 1
+parameters/looping = true
 
 [node name="SoundEffectPlayer" type="AudioStreamPlayer" parent="." unique_id=1770499952]

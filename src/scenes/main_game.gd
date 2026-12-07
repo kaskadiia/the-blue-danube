@@ -27,12 +27,14 @@ func _ready() -> void:
 	TransitionLayer.find_child("Transition").find_child("Left").position.x = 320
 	TransitionLayer.find_child("Transition").find_child("Right").position.x = 960
 
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(0.5).timeout
 	SceneTransitionAnim.play_backwards("curtains-close")
 	await SceneTransitionAnim.animation_finished
 
 	var menuTween = create_tween()
 	menuTween.tween_property(MainMenu, "position:x", MainMenu.position.x + 640, 1.0).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	MusicPlayer.volume_linear = Settings["Music Volume"]
+	MusicPlayer.play()
 
 	# Menu Setup
 	for button : Button in Buttons.get_children():
@@ -92,6 +94,7 @@ func _ready() -> void:
 						if text.is_valid_float() and (float(text) >= 0 and float(text) <= 100):
 							Settings["Music Volume"] = roundf(float(settingsOption.text)) / 100.0
 							settingsOption.text = str(int(roundf(float(settingsOption.text))))
+							MusicPlayer.volume_linear = Settings["Music Volume"]
 						else:
 							settingsOption.text = "Not a valid number! (0-100)"
 					settingsOption.text_submitted.connect(readText)
