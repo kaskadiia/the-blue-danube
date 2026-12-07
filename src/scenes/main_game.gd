@@ -3,6 +3,7 @@ extends Node
 @onready var MainMenu : Control = $MainMenu
 @onready var Buttons : Control = $MainMenu/Buttons
 @onready var Menus : Control = $MainMenu/Menus
+@onready var TransitionLayer : CanvasLayer = $TransitionLayer
 @onready var SceneTransitionAnim : AnimationPlayer = $TransitionLayer/Transition/AnimationPlayer
 @onready var MusicPlayer : AudioStreamPlayer = $MusicPlayer
 @onready var SoundEffectPlayer : AudioStreamPlayer = $SoundEffectPlayer
@@ -21,6 +22,18 @@ extends Node
 
 var currentlyVisibleMenu
 func _ready() -> void:
+	# Opening
+	MainMenu.position.x -= 640
+	TransitionLayer.find_child("Transition").find_child("Left").position.x = 320
+	TransitionLayer.find_child("Transition").find_child("Right").position.x = 960
+
+	await get_tree().create_timer(1.0).timeout
+	SceneTransitionAnim.play_backwards("curtains-close")
+	await SceneTransitionAnim.animation_finished
+
+	var menuTween = create_tween()
+	menuTween.tween_property(MainMenu, "position:x", MainMenu.position.x + 640, 1.0).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
 	# Menu Setup
 	for button : Button in Buttons.get_children():
 		match button.name:
