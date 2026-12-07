@@ -162,7 +162,7 @@ func _ready() -> void:
 		var Exit : Button = InfoBoard.find_child("Exit")
 		Exit.pressed.connect(func():
 			Results.process_mode = Node.PROCESS_MODE_DISABLED
-			game_concluded.emit(null, ["freeSelf", "toggleMainMenu"], {"selfNode" : self}))
+			game_concluded.emit(null, ["freeSelf", "toggleMainMenu", "toggleMainMusic"], {"selfNode" : self}))
 	)
 
 func _loadJSON(path : String) -> void:

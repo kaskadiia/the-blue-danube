@@ -65,7 +65,7 @@ func _ready() -> void:
 			songButtonClone.text = data["songName"] + " // " + data["artistName"]
 			songButtonClone.pressed.connect(func():
 				MainMenu.process_mode = Node.PROCESS_MODE_DISABLED
-				sceneTransition(load("uid://bplt7nhtf4opx"), ["toggleMainMenu"], {"songPath" : "res://src/charts/".path_join(chart)}))
+				sceneTransition(load("uid://bplt7nhtf4opx"), ["toggleMainMenu", "toggleMainMusic"], {"songPath" : "res://src/charts/".path_join(chart)}))
 			rhythmPlayMenuContainer.add_child(songButtonClone)
 			songButtonClone.show()
 
@@ -130,6 +130,12 @@ func sceneTransition(scene, extraAction : Array, data : Dictionary = {}):
 	if extraAction.has("freeSelf"):
 		if data.has("selfNode"):
 			data["selfNode"].queue_free()
+	if extraAction.has("toggleMainMusic"):
+		if MusicPlayer.playing:
+			if MusicPlayer.volume_linear > 0.0:
+				create_tween().tween_property(MusicPlayer, "volume_linear", 0.0, 1.0)
+			elif MusicPlayer.volume_linear == 0:
+				create_tween().tween_property(MusicPlayer, "volume_linear", Settings["Music Volume"], 1.0)
 
 	await get_tree().create_timer(0.5).timeout
 	if scene is PackedScene:
